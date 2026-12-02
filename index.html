@@ -1312,16 +1312,16 @@
           try {
             var body = new URLSearchParams();
             body.set("entry.816283313", o.orderId || "");
-            body.set("entry.1127783067", o.name || "");
-            body.set("entry.1566041365", o.phone || "");
-            body.set("entry.489038537", o.address || "");
-            body.set("entry.552559574", o.area || "");
-            body.set("entry.461073492", o.items || "");
-            body.set("entry.1176721890", o.subtotal == null ? "" : String(o.subtotal));
-            body.set("entry.1725431838", o.coupon || "None");
-            body.set("entry.1303939356", o.delivery == null ? "" : String(o.delivery));
-            body.set("entry.1504509718", o.total == null ? "" : String(o.total));
-            body.set("entry.1650952608", o.payment || "Cash on Delivery");
+            body.set("entry.932976315", o.name || "");
+            body.set("entry.1515972773", o.phone || "");
+            body.set("entry.492126999", o.address || "");
+            body.set("entry.1082245572", o.area || "");
+            body.set("entry.1443360266", o.items || "");
+            body.set("entry.863115350", o.subtotal == null ? "" : String(o.subtotal));
+            body.set("entry.1572966205", o.coupon || "None");
+            body.set("entry.444415438", o.delivery == null ? "" : String(o.delivery));
+            body.set("entry.72728638", o.total == null ? "" : String(o.total));
+            body.set("entry.1923517616", o.payment || "Cash on Delivery");
             var p = fetch(ORDER_FORM_URL, { method: "POST", mode: "no-cors", body: body });
             if (p && typeof p.catch === "function") p.catch(function () {});
           } catch (err) { /* form recording must never affect the order */ }
