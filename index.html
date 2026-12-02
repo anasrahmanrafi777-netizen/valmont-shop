@@ -1089,6 +1089,36 @@
       (function () {
         "use strict";
         var WA = "8801577107513";
+
+        /* ---------- LIVE price sync ----------
+           Before the first render, fetch products.json (kept next to
+           index.html, e.g. on the GitHub Pages copy) with a cache-busting
+           query so no stale CDN copy is used. It is an array of
+           { id, name, price, compare_price } from the owner dashboard.
+           On success the matching baked-in products below are overridden
+           (see mergeLivePrices) and the page renders with those values.
+           On ANY failure — file missing (e.g. the Muse-hosted copy),
+           network error, bad JSON, or ~3s timeout — the promise still
+           resolves and the page renders normally with the baked-in data.
+           The page must never break or stay blank because of this fetch. */
+        var priceSync = (function () {
+          function noop() {}
+          try {
+            if (!window.fetch) return Promise.resolve();
+            var controller = window.AbortController ? new AbortController() : null;
+            var timedOut = new Promise(function (resolve) {
+              setTimeout(function () { if (controller) controller.abort(); resolve(); }, 3000);
+            });
+            var fetched = fetch("products.json?v=" + Date.now(), controller ? { signal: controller.signal } : {})
+              .then(function (res) { return res && res.ok ? res.json() : null; })
+              .then(function (list) { if (Array.isArray(list)) mergeLivePrices(list); })
+              .catch(noop);
+            return Promise.race([fetched, timedOut]);
+          } catch (e) {
+            return Promise.resolve();
+          }
+        })();
+
         /* All 14 products synced from the VALMONT owner dashboard (valmont-store),
            with the owner's real uploaded photos — cover photo first. */
         var PRODUCTS = [
@@ -1296,6 +1326,29 @@
           for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
           return PRODUCTS[0];
         }
+        /* Merge a products.json array into PRODUCTS, matched by exact id.
+           Only name / price / compare_price are taken — nothing else (in
+           particular no cost price) ever reaches the public page. Unknown
+           ids and invalid values are ignored, keeping the baked-in data. */
+        function mergeLivePrices(list) {
+          list.forEach(function (item) {
+            if (!item || item.id === undefined || item.id === null) return;
+            for (var i = 0; i < PRODUCTS.length; i++) {
+              if (PRODUCTS[i].id !== item.id) continue;
+              var p = PRODUCTS[i];
+              if (typeof item.name === "string" && item.name !== "" && item.name !== p.name) p.name = item.name;
+              if (item.price !== undefined && item.price !== null && item.price !== "") {
+                var price = Number(item.price);
+                if (isFinite(price) && price >= 0) p.price = price;
+              }
+              if (item.compare_price !== undefined && item.compare_price !== null && item.compare_price !== "") {
+                var cmp = Number(item.compare_price);
+                if (isFinite(cmp) && cmp >= 0) p.compare = cmp;
+              }
+              break;
+            }
+          });
+        }
         function discountPct(p) {
           return p.compare > p.price ? Math.round((1 - p.price / p.compare) * 100) : 0;
         }
@@ -1474,8 +1527,17 @@
             });
           });
         }
-        /* Home: every product exactly once. */
-        mountCards(document.getElementById("homeGrid"), PRODUCTS);
+        /* Home: every product exactly once. Rendered only after the live
+           price sync settles (success or fallback), so the first paint
+           already carries the dashboard prices. Every other view (shop,
+           product page, search, cart, checkout, WhatsApp text, chatbot)
+           reads PRODUCTS at render time, so merged prices show
+           identically everywhere. */
+        priceSync.then(function () {
+          mountCards(document.getElementById("homeGrid"), PRODUCTS);
+          if (shopGrid && shopGrid.innerHTML) setShop(shopCat, shopQuery);
+          refreshCheckout();
+        });
 
         /* ---------- shop ---------- */
         var shopCat = "All", shopQuery = "";
@@ -2800,7 +2862,8 @@
         });
 
         updateCartBadge();
-        refreshCheckout();
+        /* refreshCheckout() runs in the priceSync settle handler above,
+           once the live prices (or the baked-in fallback) are final. */
       })();
     </script>
   </body>
