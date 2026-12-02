@@ -1090,17 +1090,20 @@
         "use strict";
         var WA = "8801577107513";
 
-        /* ---------- LIVE price sync ----------
+        /* ---------- LIVE catalog sync ----------
            Before the first render, fetch products.json (kept next to
            index.html, e.g. on the GitHub Pages copy) with a cache-busting
-           query so no stale CDN copy is used. It is an array of
-           { id, name, price, compare_price } from the owner dashboard.
+           query so no stale CDN copy is used. It is an array of full
+           product objects from the owner dashboard:
+           { id, name, price, compare_price, sizes, size_stock, sku,
+             color_label, category, description, fabric, care }.
            On success the matching baked-in products below are overridden
-           (see mergeLivePrices) and the page renders with those values.
-           On ANY failure — file missing (e.g. the Muse-hosted copy),
-           network error, bad JSON, or ~3s timeout — the promise still
-           resolves and the page renders normally with the baked-in data.
-           The page must never break or stay blank because of this fetch. */
+           with the dashboard text (see mergeLiveCatalog) and the page
+           renders with those values. On ANY failure — file missing (e.g.
+           the Muse-hosted copy), network error, bad JSON, or ~3s
+           timeout — the promise still resolves and the page renders
+           normally with the baked-in data. The page must never break or
+           stay blank because of this fetch. */
         var priceSync = (function () {
           function noop() {}
           try {
@@ -1111,7 +1114,7 @@
             });
             var fetched = fetch("products.json?v=" + Date.now(), controller ? { signal: controller.signal } : {})
               .then(function (res) { return res && res.ok ? res.json() : null; })
-              .then(function (list) { if (Array.isArray(list)) mergeLivePrices(list); })
+              .then(function (list) { if (Array.isArray(list)) mergeLiveCatalog(list); })
               .catch(noop);
             return Promise.race([fetched, timedOut]);
           } catch (e) {
@@ -1326,27 +1329,92 @@
           for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i];
           return PRODUCTS[0];
         }
-        /* Merge a products.json array into PRODUCTS, matched by exact id.
-           Only name / price / compare_price are taken — nothing else (in
-           particular no cost price) ever reaches the public page. Unknown
-           ids and invalid values are ignored, keeping the baked-in data. */
-        function mergeLivePrices(list) {
+        /* Merge a products.json array into PRODUCTS. An entry is applied
+           only when it belongs to a product already baked in above —
+           matched by id, or by SKU when the dashboard's numeric id does
+           not match a baked-in slug id. Entries for brand-new products
+           are ignored: their photos are not in this build, so they must
+           never render photo-less; they arrive with the next rebuild.
+           Overridden fields: name, price, compare_price, sizes,
+           size_stock, sku, description, fabric, care, color_label.
+           Category is NEVER taken from the JSON — the baked-in
+           category stays. No cost field is ever read, so a cost
+           price can never reach the public page. Every value is
+           validated; junk or null values are ignored and the baked-in
+           data is kept for that field. */
+        function cleanLiveSizes(raw) {
+          var arr = null;
+          if (Array.isArray(raw)) arr = raw;
+          else if (typeof raw === "string") arr = raw.split(",");
+          if (!arr) return null;
+          var out = [];
+          arr.forEach(function (s) {
+            if (typeof s === "number") s = String(s);
+            if (typeof s !== "string") return;
+            s = s.replace(/^\s+|\s+$/g, "");
+            if (s) out.push(s);
+          });
+          return out.length ? out : null;
+        }
+        function cleanLiveStock(raw) {
+          if (!raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+          var out = {}, any = false;
+          for (var k in raw) {
+            if (!Object.prototype.hasOwnProperty.call(raw, k)) continue;
+            var n = Number(raw[k]);
+            if (isFinite(n) && n >= 0) { out[k] = Math.floor(n); any = true; }
+          }
+          return any ? out : null;
+        }
+        function liveText(v) {
+          return (typeof v === "string" && v.replace(/^\s+|\s+$/g, "") !== "") ? v : null;
+        }
+        function mergeLiveCatalog(list) {
           list.forEach(function (item) {
-            if (!item || item.id === undefined || item.id === null) return;
-            for (var i = 0; i < PRODUCTS.length; i++) {
-              if (PRODUCTS[i].id !== item.id) continue;
-              var p = PRODUCTS[i];
-              if (typeof item.name === "string" && item.name !== "" && item.name !== p.name) p.name = item.name;
-              if (item.price !== undefined && item.price !== null && item.price !== "") {
-                var price = Number(item.price);
-                if (isFinite(price) && price >= 0) p.price = price;
+            if (!item || typeof item !== "object") return;
+            var p = null, i;
+            if (item.id !== undefined && item.id !== null && item.id !== "") {
+              for (i = 0; i < PRODUCTS.length; i++) {
+                if (String(PRODUCTS[i].id) === String(item.id)) { p = PRODUCTS[i]; break; }
               }
-              if (item.compare_price !== undefined && item.compare_price !== null && item.compare_price !== "") {
-                var cmp = Number(item.compare_price);
-                if (isFinite(cmp) && cmp >= 0) p.compare = cmp;
-              }
-              break;
             }
+            if (!p && typeof item.sku === "string" && item.sku !== "") {
+              for (i = 0; i < PRODUCTS.length; i++) {
+                if (PRODUCTS[i].sku === item.sku) { p = PRODUCTS[i]; break; }
+              }
+            }
+            if (!p) return;
+            var name = liveText(item.name);
+            if (name !== null) p.name = name;
+            if (item.price !== undefined && item.price !== null && item.price !== "") {
+              var price = Number(item.price);
+              if (isFinite(price) && price >= 0) p.price = price;
+            }
+            if (item.compare_price === null) {
+              p.compare = 0;
+            } else if (item.compare_price !== undefined && item.compare_price !== "") {
+              var cmp = Number(item.compare_price);
+              if (isFinite(cmp) && cmp >= 0) p.compare = cmp;
+            }
+            var sizes = cleanLiveSizes(item.sizes);
+            if (sizes) p.sizes = sizes;
+            var stock = cleanLiveStock(item.size_stock);
+            if (stock) {
+              p.stock = stock;
+              var anyLeft = false;
+              p.sizes.forEach(function (s) { if ((stock[s] || 0) > 0) anyLeft = true; });
+              p.outOfStock = !anyLeft;
+            }
+            var sku = liveText(item.sku);
+            if (sku !== null) p.sku = sku;
+            var colorLabel = liveText(item.color_label);
+            if (colorLabel !== null) p.color = colorLabel;
+            var desc = liveText(item.description);
+            if (desc !== null) p.desc = desc;
+            var fabric = liveText(item.fabric);
+            if (fabric !== null) p.fabric = fabric;
+            var care = liveText(item.care);
+            if (care !== null) p.care = care;
           });
         }
         function discountPct(p) {
@@ -1528,10 +1596,10 @@
           });
         }
         /* Home: every product exactly once. Rendered only after the live
-           price sync settles (success or fallback), so the first paint
-           already carries the dashboard prices. Every other view (shop,
+           catalog sync settles (success or fallback), so the first paint
+           already carries the dashboard catalog. Every other view (shop,
            product page, search, cart, checkout, WhatsApp text, chatbot)
-           reads PRODUCTS at render time, so merged prices show
+           reads PRODUCTS at render time, so merged values show
            identically everywhere. */
         priceSync.then(function () {
           mountCards(document.getElementById("homeGrid"), PRODUCTS);
