@@ -291,7 +291,7 @@
     "id": 22,
     "name": "Premium Striped Knit Polo — Sky Blue & Cream",
     "price": 690,
-    "compare_price": 3490,
+    "compare_price": null,
     "sizes": "M, L, XL",
     "size_stock": {},
     "sku": "VLM-KNT-BLU-001",
@@ -326,9 +326,9 @@
     "compare_price": null,
     "sizes": "M, L, XL",
     "size_stock": {
-      "L": 12,
-      "M": 12,
-      "XL": 12
+      "L": 0,
+      "M": 0,
+      "XL": 0
     },
     "sku": "VLM-KNT-BUR-002",
     "color_label": "Burgundy & White",
