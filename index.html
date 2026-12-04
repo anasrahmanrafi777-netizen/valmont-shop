@@ -344,6 +344,18 @@
       .free-note { margin: 0.6rem 0 0; font-size: 13px; font-weight: 700; color: #166534; background: #dcfce7; padding: 0.5rem 0.65rem; text-align: center; }
       .confirm-btn { margin-top: 1rem; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3.4rem; background: #111; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 0.01em; text-decoration: none; text-align: center; padding: 0.75rem 1rem; }
       .confirm-btn:active { transform: translateY(1px); }
+      .confirm-btn[disabled] { opacity: 0.6; cursor: default; }
+
+      /* ---------- Order placed (pending confirmation) ---------- */
+      .checkout.placed > *:not(.order-success) { display: none !important; }
+      .order-success { text-align: center; }
+      .order-success .ok-badge { width: 60px; height: 60px; margin: 0 auto; border-radius: 999px; background: #166534; color: #fff; display: flex; align-items: center; justify-content: center; }
+      .order-success h3 { margin: 0.9rem 0 0; font-family: var(--font-serif); font-weight: 600; font-size: 24px; line-height: 1.2; }
+      .order-success .os-status { display: inline-block; margin-top: 0.65rem; padding: 0.3rem 0.8rem; border: 1px solid #111; font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+      .order-success .os-id { margin: 0.8rem 0 0; font-size: 14px; }
+      .order-success .os-detail { margin: 0.3rem 0 0; font-size: 14px; font-weight: 600; }
+      .order-success .os-text { margin: 0.65rem auto 0; max-width: 27rem; font-size: 14px; line-height: 1.6; color: var(--dim); }
+      .order-success .os-shop { margin-top: 1.15rem; display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; background: #111; color: #fff; padding: 0 1.75rem; font-size: 14px; font-weight: 700; }
       .call-link { display: block; margin-top: 0.75rem; text-align: center; font-size: 13.5px; color: var(--dim); text-decoration: none; }
       .call-link b { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
 
@@ -814,7 +826,7 @@
               <!-- CHECKOUT / ORDER FORM — all customer info inside the website -->
               <div class="checkout glass-panel" id="checkoutSection">
                 <h2 class="checkout-title">Complete your order</h2>
-                <p class="checkout-sub">Choose size &amp; quantity above, then fill your details here. Delivery charge updates automatically. Pay cash when your order arrives.</p>
+                <p class="checkout-sub">Choose size &amp; quantity above, then fill your details here and tap Place Order. Your order is placed right here on the website — we review it and call you to confirm before dispatch. Pay cash when your order arrives.</p>
 
                 <div class="field">
                   <label for="coName">Your full name *</label>
@@ -851,8 +863,18 @@
 
                 <p class="form-error" id="checkoutError" role="alert" hidden></p>
 
-                <a class="confirm-btn btn-3d" id="confirmOrder" href="https://wa.me/8801577107513" target="_blank" rel="noreferrer">Confirm Order — Cash on Delivery</a>
+                <button type="button" class="confirm-btn btn-3d" id="confirmOrder">Place Order — Cash on Delivery</button>
                 <a class="call-link" href="tel:+8801940939069">Need help? Call to order: <b>01940939069</b></a>
+
+                <div class="order-success" id="orderSuccess" hidden>
+                  <div class="ok-badge"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+                  <h3>Order received — thank you!</h3>
+                  <span class="os-status">Status: Pending confirmation</span>
+                  <p class="os-id">Your order ID: <b id="orderSuccessId"></b></p>
+                  <p class="os-detail" id="orderSuccessDetail"></p>
+                  <p class="os-text">Your order has been placed with VALMONT. We will review it and call you shortly to confirm — please keep your phone nearby. Once confirmed, your order will be dispatched and you pay cash on delivery.</p>
+                  <button type="button" class="os-shop btn-3d" data-nav="shop">Continue shopping</button>
+                </div>
               </div>
 
               <ul class="note-list">
@@ -920,7 +942,7 @@
           <div id="cartCheckoutWrap" hidden>
             <div class="checkout glass-panel" id="cartCheckoutSection">
               <h2 class="checkout-title">Order everything together</h2>
-              <p class="checkout-sub">Fill your details once — all the pieces in your cart will be sent as one single order. Pay cash when your order arrives.</p>
+              <p class="checkout-sub">Fill your details once and tap Place Order — all the pieces in your cart are placed as one single order right here on the website. We review it and call you to confirm before dispatch. Pay cash when your order arrives.</p>
 
               <div class="field">
                 <label for="ccName">Your full name *</label>
@@ -958,9 +980,19 @@
 
               <p class="form-error" id="cartCheckoutError" role="alert" hidden></p>
 
-              <a class="confirm-btn btn-3d" id="cartConfirm" href="https://wa.me/8801577107513" target="_blank" rel="noreferrer">Confirm Order — All Items, Cash on Delivery</a>
+              <button type="button" class="confirm-btn btn-3d" id="cartConfirm">Place Order — All Items, Cash on Delivery</button>
               <a class="call-link" href="tel:+8801940939069">Need help? Call to order: <b>01940939069</b></a>
             </div>
+          </div>
+
+          <div class="order-success glass-panel" id="cartOrderSuccess" hidden style="margin-top:1rem;padding:1.75rem 1.25rem;">
+            <div class="ok-badge"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+            <h3>Order received — thank you!</h3>
+            <span class="os-status">Status: Pending confirmation</span>
+            <p class="os-id">Your order ID: <b id="cartOrderSuccessId"></b></p>
+            <p class="os-detail" id="cartOrderSuccessDetail"></p>
+            <p class="os-text">Your order has been placed with VALMONT. We will review it and call you shortly to confirm — please keep your phone nearby. Once confirmed, your order will be dispatched and you pay cash on delivery.</p>
+            <button type="button" class="os-shop btn-3d" data-nav="shop">Continue shopping</button>
           </div>
         </section>
       </div>
@@ -1006,7 +1038,7 @@
           <button type="button" class="foot-link" data-nav="info" data-section="faq">FAQ</button>
           <button type="button" class="foot-link" data-nav="info" data-section="contact">Contact us</button>
           <p class="foot-note">Cash on delivery, all over Bangladesh.</p>
-          <p class="foot-note">To order, open any product, choose size and fill the order form — Confirm Order sends it to WhatsApp.</p>
+          <p class="foot-note">To order, open any product, choose size and fill the order form — Place Order puts your order with us, and we call you to confirm it.</p>
         </nav>
         <div>
           <p class="foot-h">Contact</p>
@@ -1741,9 +1773,10 @@
         var cartLoc = "";
 
         /* ---------- Google Form order recording (fire-and-forget) ----------
-           Every confirmed order is also sent to the owner's Google Form so it
-           can be added to the owner dashboard later. This NEVER blocks or
-           breaks the WhatsApp order: no-cors, no await, all errors swallowed. */
+           Every order placed on the site is sent to the owner's Google Form
+           so it lands in the owner dashboard as a pending order, to be
+           confirmed by the owner. This NEVER blocks or breaks the order
+           placement: no-cors, no await, all errors swallowed. */
         var ORDER_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSerxrxM0WsjfOhs8WkyJy42brWZAOhzS1x8NW2l8Rq2X7dL4Q/formResponse";
         function makeOrderRef() { return "WEB-" + Date.now(); }
         function recordOrderToForm(o) {
@@ -1978,7 +2011,7 @@
         var INFO = {
           "shipping": "<h2>Shipping &amp; delivery</h2>" +
             "<p>Cash on delivery all over Bangladesh. Inside Dhaka the delivery charge is Tk 80.00 and outside Dhaka Tk 150.00 — free delivery on orders over Tk 3,000.00.</p>" +
-            "<p>To order, open a product, choose your size and quantity, fill your name, mobile number, full address and delivery area in the order form on that page, then tap Confirm Order. It opens WhatsApp with your complete order ready to send to 01577107513. We call to confirm every order before sending it, and confirm the expected delivery time on that call.</p>",
+            "<p>To order, open a product, choose your size and quantity, fill your name, mobile number, full address and delivery area in the order form on that page, then tap Place Order. Your order is placed right here on the website — no WhatsApp needed. It stays pending until we review it; we then call you to confirm it, and confirm the expected delivery time on that call.</p>",
           "delivery-policy": "<h2>Delivery policy</h2>" +
             "<p>Cash on delivery all over Bangladesh. Inside Dhaka Tk 80.00, outside Dhaka Tk 150.00 — free delivery on orders over Tk 3,000.00.</p>" +
             "<p>Every order is confirmed by phone before dispatch, and each piece is checked before it is sent. Please check your piece when it arrives and tell the courier, or contact us, straight away if anything is wrong.</p>",
@@ -1997,7 +2030,7 @@
             "<p>Pants and joggers come in waist sizes 30, 32, 34 and 36 (inches), with an elasticated waist and drawstring — if you are between sizes, take the larger one for a relaxed fit.</p>",
           "faq": "<h2>Frequently asked questions</h2>" +
             '<div class="faq-list">' +
-            "<details><summary>How do I order?</summary><p>On any product page, choose your size (M / L / XL for tops and sweaters, 30 / 32 / 34 / 36 waist for pants) and quantity, then fill the order form with your full name, mobile number, full address and delivery area (Inside Dhaka or Outside Dhaka). You will see product price, delivery charge and total together. Tap Confirm Order — it opens WhatsApp with your complete order ready to send. We call you to confirm before sending.</p></details>" +
+            "<details><summary>How do I order?</summary><p>On any product page, choose your size (M / L / XL for tops and sweaters, 30 / 32 / 34 / 36 waist for pants) and quantity, then fill the order form with your full name, mobile number, full address and delivery area (Inside Dhaka or Outside Dhaka). You will see product price, delivery charge and total together. Tap Place Order — your order is placed on the website and stays pending until we review it. We call you to confirm before sending.</p></details>" +
             "<details><summary>How do I pay?</summary><p>Two ways: cash on delivery — pay the courier when your order arrives — or pay in advance by bKash (Send Money to 01940939069). For advance payment, tell us the number you sent from and the transaction ID (TrxID) on WhatsApp — we check it and call you to confirm.</p></details>" +
             "<details><summary>How much is delivery, and how long does it take?</summary><p>Inside Dhaka the delivery charge is Tk 80.00 and outside Dhaka Tk 150.00, with free delivery on orders over Tk 3,000.00. We confirm the expected delivery time on the confirmation call.</p></details>" +
             "<details><summary>How can I check my order?</summary><p>Message us on WhatsApp at 01577107513 or call 01940939069 with the phone number you ordered with — we will tell you whether your order is confirmed, on the way, or delivered.</p></details>" +
@@ -2191,6 +2224,13 @@
           document.getElementById("orderError").hidden = true;
           document.getElementById("checkoutError").hidden = true;
           document.getElementById("cartAddedNote").hidden = true;
+          orderPlaced = false;
+          var coSecReset = document.getElementById("checkoutSection");
+          if (coSecReset) coSecReset.classList.remove("placed");
+          var osReset = document.getElementById("orderSuccess");
+          if (osReset) osReset.hidden = true;
+          var cfReset = document.getElementById("confirmOrder");
+          if (cfReset) cfReset.disabled = false;
 
           document.getElementById("productSection").setAttribute("aria-label", PRODUCT.name);
           var crumbCat = document.getElementById("crumbCat");
@@ -2255,6 +2295,7 @@
         var phoneError = document.getElementById("phoneError");
         var checkoutError = document.getElementById("checkoutError");
         var confirmBtn = document.getElementById("confirmOrder");
+        var orderPlaced = false;
 
         function deliveryCharge() {
           var subtotal = PRODUCT.price * qty;
@@ -2264,27 +2305,6 @@
           return null;
         }
         function isFreeDelivery() { return (PRODUCT.price * qty) > 3000; }
-
-        function waHref(orderRef) {
-          var subtotal = PRODUCT.price * qty;
-          var del = deliveryCharge();
-          var delText = del === null ? "—" : (del === 0 ? "FREE" : tk(del));
-          var total = del === null ? subtotal : subtotal + del;
-          var msg = "Hello VALMONT, I want to order:\n\n" +
-            (orderRef ? "Order ID: " + orderRef + "\n" : "") +
-            "Product: " + PRODUCT.name + "\n" +
-            "SKU: " + PRODUCT.sku + "\n" +
-            "Size: " + (selSize || "-") + "\n" +
-            "Quantity: " + qty + "\n" +
-            "Product price: " + tk(subtotal) + "\n" +
-            "Delivery charge: " + delText + (selLoc ? " (" + selLoc + ")" : "") + "\n" +
-            "Total to pay: " + tk(total) + " (Cash on Delivery)\n\n" +
-            "Name: " + (coName.value.trim() || "-") + "\n" +
-            "Mobile: " + (coPhone.value.trim() || "-") + "\n" +
-            "Address: " + (coAddress.value.trim() || "-") + "\n" +
-            "Area: " + (selLoc || "-");
-          return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
-        }
 
         function refreshCheckout() {
           var subtotal = PRODUCT.price * qty;
@@ -2297,7 +2317,6 @@
           document.getElementById("freeNote").hidden = !isFreeDelivery();
           var barPrice = document.getElementById("buyBarPrice");
           if (barPrice) barPrice.innerHTML = tk(total) + (PRODUCT.compare ? "<s>" + tk(PRODUCT.compare * qty) + "</s>" : "");
-          if (confirmBtn) confirmBtn.href = waHref();
         }
 
         function validatePhone(show) {
@@ -2360,6 +2379,8 @@
         }
 
         confirmBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (orderPlaced) return;
           // 1) Size first
           if (!selSize) {
             e.preventDefault();
@@ -2414,8 +2435,17 @@
             total: oTotal,
             payment: "Cash on Delivery"
           });
-          confirmBtn.href = waHref(orderRef);
-          // allow default — opens WhatsApp with full pre-filled order
+          // The order is placed on the website: it has been recorded for
+          // the owner dashboard as a pending order, and VALMONT confirms
+          // it by phone after review. No WhatsApp redirect.
+          orderPlaced = true;
+          confirmBtn.disabled = true;
+          document.getElementById("orderSuccessId").textContent = orderRef;
+          document.getElementById("orderSuccessDetail").textContent = PRODUCT.name + " — Size " + selSize + " × " + qty + " · Total " + tk(oTotal) + " (Cash on Delivery)";
+          var coSection = document.getElementById("checkoutSection");
+          coSection.classList.add("placed");
+          document.getElementById("orderSuccess").hidden = false;
+          coSection.scrollIntoView({ behavior: "smooth", block: "center" });
         });
 
         document.getElementById("waOrderBar").addEventListener("click", function (e) {
@@ -2667,7 +2697,7 @@
             return { text: "Two ways to pay:\n• Cash on delivery — pay the courier when your order arrives.\n• In advance by bKash (Send Money to 01940939069) — then share the number you sent from and the TrxID on WhatsApp (01577107513) so we can confirm." };
           }
           if (has("order", "buy", "how to", "kinbo", "kinte")) {
-            return { text: "To order: open any product, choose your size and quantity, fill the order form on that page (name, mobile number, full address, delivery area) — you will see the price, delivery charge and total together. Then tap Confirm Order and it sends your order to our WhatsApp (01577107513). We call you to confirm before dispatch." };
+            return { text: "To order: open any product, choose your size and quantity, fill the order form on that page (name, mobile number, full address, delivery area) — you will see the price, delivery charge and total together. Then tap Place Order — your order is placed right here on the website (no WhatsApp needed) and stays pending until we review it. We call you to confirm before dispatch." };
           }
           if (has("size", "fit", "measure", "waist", "medium", "large", " xl", " m ", " l ")) {
             return { text: "Sizes in this store:\n• Tops and sweaters — M, L, XL\n• Pants and joggers — waist 30, 32, 34, 36\nOn each product page there is a size helper: enter your height (cm) and weight (kg) and it suggests the best size that piece comes in. Between sizes? Take the larger one for a relaxed fit." };
@@ -2923,6 +2953,7 @@
         var cartPhoneError = document.getElementById("cartPhoneError");
         var cartCheckoutError = document.getElementById("cartCheckoutError");
         var cartConfirmBtn = document.getElementById("cartConfirm");
+        var cartOrderPlaced = false;
 
         function cartDeliveryCharge() {
           if (!cart.length) return null;
@@ -2930,25 +2961,6 @@
           if (cartLoc === "Inside Dhaka") return 80;
           if (cartLoc === "Outside Dhaka") return 150;
           return null;
-        }
-        function cartWaHref(orderRef) {
-          var subtotal = cartSubtotal();
-          var del = cartDeliveryCharge();
-          var delText = del === null ? "—" : (del === 0 ? "FREE" : tk(del));
-          var total = del === null ? subtotal : subtotal + del;
-          var lines = cart.map(function (it, i) {
-            var p = productById(it.id);
-            return (i + 1) + ". " + p.name + "\n    SKU: " + p.sku + " · Size: " + it.size + " · Qty: " + it.qty + " · " + tk(p.price * it.qty);
-          }).join("\n");
-          var msg = "Hello VALMONT, I want to order:\n\n" + (orderRef ? "Order ID: " + orderRef + "\n\n" : "") + lines + "\n\n" +
-            "Product total: " + tk(subtotal) + "\n" +
-            "Delivery charge: " + delText + (cartLoc ? " (" + cartLoc + ")" : "") + "\n" +
-            "Total to pay: " + tk(total) + " (Cash on Delivery)\n\n" +
-            "Name: " + (ccName.value.trim() || "-") + "\n" +
-            "Mobile: " + (ccPhone.value.trim() || "-") + "\n" +
-            "Address: " + (ccAddress.value.trim() || "-") + "\n" +
-            "Area: " + (cartLoc || "-");
-          return "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
         }
         function refreshCartSummary() {
           var subtotal = cartSubtotal();
@@ -2963,9 +2975,12 @@
           document.getElementById("cartSumDelivery").textContent = del === null ? "Select delivery area" : (del === 0 ? "FREE" : tk(del));
           document.getElementById("cartSumTotal").textContent = tk(total);
           document.getElementById("cartFreeNote").hidden = !(cart.length && subtotal > 3000);
-          if (cartConfirmBtn) cartConfirmBtn.href = cartWaHref();
         }
         function renderCart() {
+          cartOrderPlaced = false;
+          if (cartConfirmBtn) cartConfirmBtn.disabled = false;
+          var cosReset = document.getElementById("cartOrderSuccess");
+          if (cosReset) cosReset.hidden = true;
           var wrap = document.getElementById("cartItems");
           var empty = document.getElementById("cartEmpty");
           var checkoutWrap = document.getElementById("cartCheckoutWrap");
@@ -3063,6 +3078,8 @@
           if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); } }
         }
         cartConfirmBtn.addEventListener("click", function (e) {
+          e.preventDefault();
+          if (cartOrderPlaced) return;
           if (!cart.length) {
             e.preventDefault();
             showCartError("Your cart is empty — add a piece from the shop first.", null);
@@ -3112,8 +3129,24 @@
             total: cTotal,
             payment: "Cash on Delivery"
           });
-          cartConfirmBtn.href = cartWaHref(cartOrderRef);
-          /* allow default — opens WhatsApp with the full multi-item order */
+          /* The order is placed on the website: recorded for the owner
+             dashboard as a pending order and confirmed by phone after
+             review. No WhatsApp redirect. Clear the cart and show the
+             confirmation panel. */
+          cartOrderPlaced = true;
+          cartConfirmBtn.disabled = true;
+          document.getElementById("cartOrderSuccessId").textContent = cartOrderRef;
+          document.getElementById("cartOrderSuccessDetail").textContent = cartQtyTotal() + (cartQtyTotal() === 1 ? " item" : " items") + " · Total " + tk(cTotal) + " (Cash on Delivery)";
+          cart = [];
+          cartLoc = "";
+          updateCartBadge();
+          document.getElementById("cartItems").innerHTML = "";
+          document.getElementById("cartCheckoutWrap").hidden = true;
+          document.getElementById("cartEmpty").hidden = true;
+          document.getElementById("cartSub").textContent = "Your order has been placed — thank you.";
+          var cartSuccess = document.getElementById("cartOrderSuccess");
+          cartSuccess.hidden = false;
+          cartSuccess.scrollIntoView({ behavior: "smooth", block: "center" });
         });
 
         /* Header + product-page cart buttons */
