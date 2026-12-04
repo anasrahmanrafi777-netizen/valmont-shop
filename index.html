@@ -342,18 +342,6 @@
       .sum-row.total { margin-top: 0.25rem; padding-top: 0.75rem; border-top: 2px solid #111; border-bottom: none; font-size: 16px; }
       .sum-row.total span:last-child { font-size: 18px; }
       .free-note { margin: 0.6rem 0 0; font-size: 13px; font-weight: 700; color: #166534; background: #dcfce7; padding: 0.5rem 0.65rem; text-align: center; }
-      .coupon-row { display: flex; gap: 0.5rem; }
-      .coupon-row input { flex: 1; text-transform: uppercase; letter-spacing: 0.04em; }
-      .coupon-apply { flex: none; min-height: 2.9rem; background: #111; color: #fff; font-size: 14px; font-weight: 700; padding: 0 1.25rem; border-radius: 2px; }
-      .coupon-apply:active { transform: translateY(1px); }
-      .coupon-hint { margin: 0.45rem 0 0; font-size: 12.5px; color: var(--dim); line-height: 1.45; }
-      .coupon-hint b { color: var(--text); letter-spacing: 0.03em; }
-      .coupon-msg { margin: 0.5rem 0 0; font-size: 13px; font-weight: 600; line-height: 1.45; padding: 0.55rem 0.65rem; }
-      .coupon-msg.ok { color: #166534; background: #dcfce7; }
-      .coupon-msg.err { color: #991b1b; background: #fee2e2; }
-      .sum-row.discount-row span { color: #166534; font-weight: 700; }
-      .promo-hint-bar { text-align: center; font-size: 13px; font-weight: 600; letter-spacing: 0.01em; padding: 0.6rem 1rem; border-bottom: 1px solid var(--hairline); background: #111; color: #fff; }
-      .promo-hint-bar b { letter-spacing: 0.06em; text-decoration: underline; text-underline-offset: 3px; }
       .confirm-btn { margin-top: 1rem; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 3.4rem; background: #111; color: #fff; font-size: 15px; font-weight: 700; letter-spacing: 0.01em; text-decoration: none; text-align: center; padding: 0.75rem 1rem; }
       .confirm-btn:active { transform: translateY(1px); }
       .call-link { display: block; margin-top: 0.75rem; text-align: center; font-size: 13.5px; color: var(--dim); text-decoration: none; }
@@ -557,7 +545,6 @@
   <body>
     <!-- Announcement bar -->
     <div class="announcement glass-dark">Cash on delivery all over Bangladesh — free delivery on orders over Tk 3000</div>
-    <div class="promo-hint-bar">Use code <b>VALMONT5</b> for 5% off your order</div>
 
     <!-- Header — DECO style: Menu left, wordmark centre, icons right -->
     <header class="site-head glass-bar">
@@ -855,20 +842,8 @@
                   <p class="field-hint">FREE delivery on orders over Tk 3,000 — no delivery charge will be added.</p>
                 </div>
 
-                <div class="field">
-                  <label for="coCoupon">Coupon code</label>
-                  <div class="coupon-row">
-                    <input id="coCoupon" type="text" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" />
-                    <button type="button" class="coupon-apply btn-3d" id="coCouponApply">Apply</button>
-                  </div>
-                  <p class="coupon-hint">Use code <b>VALMONT5</b> for 5% off your order</p>
-                  <p class="coupon-msg ok" id="coCouponMsg" hidden></p>
-                  <p class="coupon-msg err" id="coCouponErr" hidden>That code is not valid. Try VALMONT5 for 5% off.</p>
-                </div>
-
                 <div class="summary" aria-live="polite" aria-label="Order summary">
                   <div class="sum-row"><span id="sumProductLabel">Premium Cable-Knit Crew Sweater — Offwhite × 1</span><span id="sumSubtotal">Tk 1,990.00</span></div>
-                  <div class="sum-row discount-row" id="sumDiscountRow" hidden><span>Discount (VALMONT5 — 5% off)</span><span id="sumDiscount">−Tk 0.00</span></div>
                   <div class="sum-row"><span>Delivery charge</span><span id="sumDelivery">Select delivery area</span></div>
                   <div class="sum-row total"><span>Total to pay</span><span id="sumTotal">Tk 1,990.00</span></div>
                   <p class="free-note" id="freeNote" hidden>FREE delivery applied — your order is over Tk 3,000</p>
@@ -973,21 +948,9 @@
                 <p class="field-hint">FREE delivery on orders over Tk 3,000 — no delivery charge will be added.</p>
               </div>
 
-              <div class="field">
-                <label for="ccCoupon">Coupon code</label>
-                <div class="coupon-row">
-                  <input id="ccCoupon" type="text" placeholder="Enter coupon code" autocomplete="off" autocapitalize="characters" />
-                  <button type="button" class="coupon-apply btn-3d" id="ccCouponApply">Apply</button>
-                </div>
-                <p class="coupon-hint">Use code <b>VALMONT5</b> for 5% off your order</p>
-                <p class="coupon-msg ok" id="ccCouponMsg" hidden></p>
-                <p class="coupon-msg err" id="ccCouponErr" hidden>That code is not valid. Try VALMONT5 for 5% off.</p>
-              </div>
-
               <div class="summary" aria-live="polite" aria-label="Cart order summary">
                 <div id="cartSumLines"></div>
                 <div class="sum-row"><span>Product total</span><span id="cartSumSubtotal">Tk 0.00</span></div>
-                <div class="sum-row discount-row" id="cartDiscountRow" hidden><span>Discount (VALMONT5 — 5% off)</span><span id="cartSumDiscount">−Tk 0.00</span></div>
                 <div class="sum-row"><span>Delivery charge</span><span id="cartSumDelivery">Select delivery area</span></div>
                 <div class="sum-row total"><span>Total to pay</span><span id="cartSumTotal">Tk 0.00</span></div>
                 <p class="free-note" id="cartFreeNote" hidden>FREE delivery applied — your order is over Tk 3,000</p>
@@ -1776,9 +1739,6 @@
         /* ---------- Cart (in-memory for this visit only) ---------- */
         var cart = []; /* [{ id, size, qty }] — same product + size merges into one line */
         var cartLoc = "";
-        var cartCouponApplied = false;
-        var productCouponApplied = false;
-        function couponDiscount(subtotal, applied) { return applied ? Math.round(subtotal * 0.05) : 0; }
 
         /* ---------- Google Form order recording (fire-and-forget) ----------
            Every confirmed order is also sent to the owner's Google Form so it
@@ -1857,16 +1817,32 @@
         var backBar = document.getElementById("backBar");
         var buyBar = document.getElementById("buyBar");
 
-        function render(view) {
+        function render(view, restore) {
           current = view;
           Object.keys(views).forEach(function (k) {
             document.getElementById(views[k]).classList.toggle("active", k === view.name);
           });
           backBar.hidden = view.name === "home";
           buyBar.classList.toggle("show", view.name === "product");
-          window.scrollTo({ top: 0 });
+          var y = restore && typeof view.scrollY === "number" ? view.scrollY : 0;
+          if (y > 0) {
+            /* Jump straight back to where the customer left off — no smooth
+               animation, and re-apply after layout settles so late-loading
+               images cannot leave the page short of the saved spot. */
+            var root = document.documentElement;
+            var prevBehavior = root.style.scrollBehavior;
+            root.style.scrollBehavior = "auto";
+            window.scrollTo(0, y);
+            root.style.scrollBehavior = prevBehavior;
+            window.requestAnimationFrame(function () {
+              if (current === view) window.scrollTo(0, y);
+            });
+          } else {
+            window.scrollTo({ top: 0 });
+          }
         }
         function go(view) {
+          current.scrollY = window.scrollY || window.pageYOffset || 0;
           historyStack.push(current);
           if (historyStack.length > 20) historyStack.shift();
           if (view.name === "shop") setShop(view.category || "All", view.query || "");
@@ -1882,7 +1858,7 @@
             if (last.name === "info") setInfo(last.section || "shipping");
             if (last.name === "product") setProduct(last.id || PRODUCT.id);
             if (last.name === "cart") renderCart();
-            render(last);
+            render(last, true);
           } else {
             render({ name: "home" });
           }
@@ -1930,7 +1906,12 @@
           );
         }
         function mountCards(grid, list) {
-          grid.innerHTML = list.map(cardHTML).join("");
+          /* No repeats: each product id renders at most once per grid. */
+          var seen = {}, unique = [];
+          (list || []).forEach(function (p) {
+            if (p && !seen[p.id]) { seen[p.id] = true; unique.push(p); }
+          });
+          grid.innerHTML = unique.map(cardHTML).join("");
           grid.querySelectorAll(".card-3d").forEach(function (card) {
             card.addEventListener("pointermove", tiltMove);
             card.addEventListener("pointerleave", tiltReset);
@@ -2286,11 +2267,9 @@
 
         function waHref(orderRef) {
           var subtotal = PRODUCT.price * qty;
-          var discount = couponDiscount(subtotal, productCouponApplied);
-          var discounted = subtotal - discount;
           var del = deliveryCharge();
           var delText = del === null ? "—" : (del === 0 ? "FREE" : tk(del));
-          var total = del === null ? discounted : discounted + del;
+          var total = del === null ? subtotal : subtotal + del;
           var msg = "Hello VALMONT, I want to order:\n\n" +
             (orderRef ? "Order ID: " + orderRef + "\n" : "") +
             "Product: " + PRODUCT.name + "\n" +
@@ -2298,7 +2277,6 @@
             "Size: " + (selSize || "-") + "\n" +
             "Quantity: " + qty + "\n" +
             "Product price: " + tk(subtotal) + "\n" +
-            (productCouponApplied ? "Coupon code: VALMONT5 (5% off)\n" + "Discount: -" + tk(discount) + "\n" + "Product total after discount: " + tk(discounted) + "\n" : "") +
             "Delivery charge: " + delText + (selLoc ? " (" + selLoc + ")" : "") + "\n" +
             "Total to pay: " + tk(total) + " (Cash on Delivery)\n\n" +
             "Name: " + (coName.value.trim() || "-") + "\n" +
@@ -2310,16 +2288,10 @@
 
         function refreshCheckout() {
           var subtotal = PRODUCT.price * qty;
-          var discount = couponDiscount(subtotal, productCouponApplied);
-          var discounted = subtotal - discount;
           var del = deliveryCharge();
-          var total = del === null ? discounted : discounted + del;
+          var total = del === null ? subtotal : subtotal + del;
           document.getElementById("sumProductLabel").textContent = PRODUCT.name + " × " + qty + (selSize ? " — Size " + selSize : "");
           document.getElementById("sumSubtotal").textContent = tk(subtotal);
-          var dRow = document.getElementById("sumDiscountRow");
-          if (dRow) { dRow.hidden = !productCouponApplied; document.getElementById("sumDiscount").textContent = "−" + tk(discount); }
-          var pMsg = document.getElementById("coCouponMsg");
-          if (pMsg && productCouponApplied && !pMsg.hidden) pMsg.textContent = "Coupon applied — VALMONT5 gives you 5% off (−" + tk(discount) + ").";
           document.getElementById("sumDelivery").textContent = del === null ? "Select delivery area" : (del === 0 ? "FREE" : tk(del));
           document.getElementById("sumTotal").textContent = tk(total);
           document.getElementById("freeNote").hidden = !isFreeDelivery();
@@ -2352,37 +2324,6 @@
             refreshCheckout();
           });
         });
-        /* Coupon — product checkout: VALMONT5 = 5% off product total */
-        (function () {
-          var input = document.getElementById("coCoupon");
-          var btn = document.getElementById("coCouponApply");
-          var okMsg = document.getElementById("coCouponMsg");
-          var errMsg = document.getElementById("coCouponErr");
-          function apply() {
-            var code = (input.value || "").trim().toUpperCase();
-            if (code === "VALMONT5") {
-              productCouponApplied = true;
-              errMsg.hidden = true;
-              var disc = couponDiscount(PRODUCT.price * qty, true);
-              okMsg.textContent = "Coupon applied — VALMONT5 gives you 5% off (−" + tk(disc) + ").";
-              okMsg.hidden = false;
-            } else {
-              productCouponApplied = false;
-              okMsg.hidden = true;
-              errMsg.hidden = false;
-              errMsg.textContent = code === "" ? "Please enter a coupon code — try VALMONT5 for 5% off." : "That code is not valid. Try VALMONT5 for 5% off.";
-            }
-            refreshCheckout();
-          }
-          btn.addEventListener("click", apply);
-          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(); } });
-          input.addEventListener("input", function () {
-            if (productCouponApplied && (input.value || "").trim().toUpperCase() !== "VALMONT5") {
-              productCouponApplied = false; okMsg.hidden = true; refreshCheckout();
-            }
-          });
-        })();
-
         document.getElementById("qtyMinus").addEventListener("click", function () {
           qty = Math.max(1, qty - 1);
           document.getElementById("qtyVal").textContent = qty;
@@ -2458,9 +2399,8 @@
           checkoutError.hidden = true;
           var orderRef = makeOrderRef();
           var oSubtotal = PRODUCT.price * qty;
-          var oDiscount = couponDiscount(oSubtotal, productCouponApplied);
           var oDel = deliveryCharge();
-          var oTotal = (oDel === null ? oSubtotal - oDiscount : oSubtotal - oDiscount + oDel);
+          var oTotal = (oDel === null ? oSubtotal : oSubtotal + oDel);
           recordOrderToForm({
             orderId: orderRef,
             name: coName.value.trim(),
@@ -2469,7 +2409,7 @@
             area: selLoc,
             items: qty + "x " + PRODUCT.name + " (Size " + selSize + ") — Tk " + (PRODUCT.price * qty),
             subtotal: oSubtotal,
-            coupon: productCouponApplied ? "VALMONT5 — Tk " + oDiscount + " off" : "None",
+            coupon: "None",
             delivery: oDel,
             total: oTotal,
             payment: "Cash on Delivery"
@@ -2993,18 +2933,15 @@
         }
         function cartWaHref(orderRef) {
           var subtotal = cartSubtotal();
-          var discount = couponDiscount(subtotal, cartCouponApplied);
-          var discounted = subtotal - discount;
           var del = cartDeliveryCharge();
           var delText = del === null ? "—" : (del === 0 ? "FREE" : tk(del));
-          var total = del === null ? discounted : discounted + del;
+          var total = del === null ? subtotal : subtotal + del;
           var lines = cart.map(function (it, i) {
             var p = productById(it.id);
             return (i + 1) + ". " + p.name + "\n    SKU: " + p.sku + " · Size: " + it.size + " · Qty: " + it.qty + " · " + tk(p.price * it.qty);
           }).join("\n");
           var msg = "Hello VALMONT, I want to order:\n\n" + (orderRef ? "Order ID: " + orderRef + "\n\n" : "") + lines + "\n\n" +
             "Product total: " + tk(subtotal) + "\n" +
-            (cartCouponApplied ? "Coupon code: VALMONT5 (5% off)\n" + "Discount: -" + tk(discount) + "\n" + "Product total after discount: " + tk(discounted) + "\n" : "") +
             "Delivery charge: " + delText + (cartLoc ? " (" + cartLoc + ")" : "") + "\n" +
             "Total to pay: " + tk(total) + " (Cash on Delivery)\n\n" +
             "Name: " + (ccName.value.trim() || "-") + "\n" +
@@ -3015,21 +2952,14 @@
         }
         function refreshCartSummary() {
           var subtotal = cartSubtotal();
-          var discount = couponDiscount(subtotal, cartCouponApplied);
-          var discounted = subtotal - discount;
           var del = cartDeliveryCharge();
-          var total = del === null ? discounted : discounted + del;
+          var total = del === null ? subtotal : subtotal + del;
           document.getElementById("cartSumLines").innerHTML = cart.map(function (it) {
             var p = productById(it.id);
             return '<div class="sum-row"><span>' + p.name + " — Size " + it.size + " × " + it.qty + "</span><span>" + tk(p.price * it.qty) + "</span></div>";
           }).join("");
           var subEl = document.getElementById("cartSumSubtotal");
           if (subEl) subEl.textContent = tk(subtotal);
-          var cdRow = document.getElementById("cartDiscountRow");
-          if (cdRow) { cdRow.hidden = !cartCouponApplied; document.getElementById("cartSumDiscount").textContent = "−" + tk(discount); }
-          /* Keep the applied-coupon success message amount in sync */
-          var cMsg = document.getElementById("ccCouponMsg");
-          if (cMsg && cartCouponApplied && !cMsg.hidden) cMsg.textContent = "Coupon applied — VALMONT5 gives you 5% off (−" + tk(discount) + ").";
           document.getElementById("cartSumDelivery").textContent = del === null ? "Select delivery area" : (del === 0 ? "FREE" : tk(del));
           document.getElementById("cartSumTotal").textContent = tk(total);
           document.getElementById("cartFreeNote").hidden = !(cart.length && subtotal > 3000);
@@ -3132,35 +3062,6 @@
           cartCheckoutError.scrollIntoView({ behavior: "smooth", block: "center" });
           if (focusEl) { try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); } }
         }
-        /* Coupon — cart checkout: VALMONT5 = 5% off product total */
-        (function () {
-          var input = document.getElementById("ccCoupon");
-          var btn = document.getElementById("ccCouponApply");
-          var okMsg = document.getElementById("ccCouponMsg");
-          var errMsg = document.getElementById("ccCouponErr");
-          function apply() {
-            var code = (input.value || "").trim().toUpperCase();
-            if (code === "VALMONT5") {
-              cartCouponApplied = true;
-              errMsg.hidden = true;
-              okMsg.hidden = false;
-            } else {
-              cartCouponApplied = false;
-              okMsg.hidden = true;
-              errMsg.hidden = false;
-              errMsg.textContent = code === "" ? "Please enter a coupon code — try VALMONT5 for 5% off." : "That code is not valid. Try VALMONT5 for 5% off.";
-            }
-            refreshCartSummary();
-          }
-          btn.addEventListener("click", apply);
-          input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); apply(); } });
-          input.addEventListener("input", function () {
-            if (cartCouponApplied && (input.value || "").trim().toUpperCase() !== "VALMONT5") {
-              cartCouponApplied = false; okMsg.hidden = true; refreshCartSummary();
-            }
-          });
-        })();
-
         cartConfirmBtn.addEventListener("click", function (e) {
           if (!cart.length) {
             e.preventDefault();
@@ -3193,9 +3094,8 @@
           cartCheckoutError.hidden = true;
           var cartOrderRef = makeOrderRef();
           var cSubtotal = cartSubtotal();
-          var cDiscount = couponDiscount(cSubtotal, cartCouponApplied);
           var cDel = cartDeliveryCharge();
-          var cTotal = (cDel === null ? cSubtotal - cDiscount : cSubtotal - cDiscount + cDel);
+          var cTotal = (cDel === null ? cSubtotal : cSubtotal + cDel);
           recordOrderToForm({
             orderId: cartOrderRef,
             name: ccName.value.trim(),
@@ -3207,7 +3107,7 @@
               return it.qty + "x " + p.name + " (Size " + it.size + ") — Tk " + (p.price * it.qty);
             }).join("\n"),
             subtotal: cSubtotal,
-            coupon: cartCouponApplied ? "VALMONT5 — Tk " + cDiscount + " off" : "None",
+            coupon: "None",
             delivery: cDel,
             total: cTotal,
             payment: "Cash on Delivery"
