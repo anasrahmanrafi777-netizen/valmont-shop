@@ -15,7 +15,11 @@
   "category": "Knitwear",
   "description": "A classic crew-neck sweater in a timeless cable knit, made for quiet, considered dressing. It feels soft and warm against the skin, with a relaxed yet refined fit that layers easily over a shirt. Wear it for cool evenings, weekend gatherings, and understated days at work.",
   "fabric": "Soft, substantial cable knit with a smooth, refined finish and a warm, comfortable weight that holds its shape.",
-  "care": "Hand wash cold with mild detergent, dry flat, and do not tumble dry."
+  "care": "Hand wash cold with mild detergent, dry flat, and do not tumble dry.",
+  "images": [
+   "images/2-1.jpg",
+   "images/2-2.jpg"
+  ]
  },
  {
   "id": 6,
@@ -33,7 +37,11 @@
   "category": "Knitwear",
   "description": "A relaxed crew-neck sweater in soft cream, finished with subtle brown trim at the neck, cuffs and hem. The smooth knit feels warm and comfortable, with a dropped shoulder and an easy, relaxed fit. Made for quiet days, layered looks and cool evenings.",
   "fabric": "A smooth, soft knit with a clean, even texture and a comfortable mid-weight feel. Ribbed crew neck, cuffs and hem add structure and a neat, refined finish.",
-  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade."
+  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade.",
+  "images": [
+   "images/6-1.jpg",
+   "images/6-2.jpg"
+  ]
  },
  {
   "id": 7,
@@ -51,7 +59,11 @@
   "category": "Knitwear",
   "description": "A relaxed crew-neck sweater in deep charcoal grey, finished with crisp white contrast trim at the neck, cuffs and hem. The smooth, fine knit feels soft and substantial, with a dropped-shoulder fit that sits comfortably over the body. Wear it with tailored trousers for a refined everyday look, or with denim for relaxed cooler days.",
   "fabric": "Smooth, fine-gauge knit with a soft, clean finish and a comfortable mid-weight feel. Ribbed detailing at the crew neck, cuffs and hem adds structure and shape retention.",
-  "care": "Hand wash cold or dry clean; dry flat and do not tumble dry."
+  "care": "Hand wash cold or dry clean; dry flat and do not tumble dry.",
+  "images": [
+   "images/7-1.jpg",
+   "images/7-2.jpg"
+  ]
  },
  {
   "id": 8,
@@ -69,7 +81,11 @@
   "category": "Knitwear",
   "description": "A classic crew-neck sweater in deep black, knitted with a soft, brushed finish. It has a relaxed, slightly oversized fit with ribbed trims at the neck, cuffs and hem for a clean, structured shape. Warm and comfortable without feeling heavy, it pairs easily with tailored trousers or denim for cool evenings and understated everyday wear.",
   "fabric": "Soft brushed knit with a smooth, slightly fuzzy surface and a warm mid-weight feel, finished with fine ribbing at the crew neck, cuffs and hem.",
-  "care": "Hand wash cold or dry clean; dry flat and keep away from direct heat."
+  "care": "Hand wash cold or dry clean; dry flat and keep away from direct heat.",
+  "images": [
+   "images/8-1.jpg",
+   "images/8-2.jpg"
+  ]
  },
  {
   "id": 10,
@@ -87,7 +103,11 @@
   "category": "Knitwear",
   "description": "A relaxed crew-neck sweater in vivid royal blue, knitted with a soft, fluffy textured surface. It sits with an easy, slightly relaxed fit and ribbed trims at the neck, cuffs and hem. Warm and comfortable without feeling heavy, it pairs quietly with light trousers for cooler days and evenings.",
   "fabric": "Soft, fluffy textured knit with a brushed, slightly looped surface and a warm mid-weight feel. Finished with ribbed detailing at the crew neckline, cuffs and hem.",
-  "care": "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry."
+  "care": "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry.",
+  "images": [
+   "images/10-1.jpg",
+   "images/10-2.jpg"
+  ]
  },
  {
   "id": 11,
@@ -105,7 +125,11 @@
   "category": "Polos",
   "description": "A short-sleeve cable-knit polo in deep navy, finished with a classic collar and a short front zip. The textured knit feels soft and structured, with a clean, tailored fit through the body and sleeves. A small red embroidered detail at the chest adds a quiet touch of character. Wear it with light trousers for smart daytime outings or relaxed evenings.",
   "fabric": "Fine cable-knit with a soft, smooth finish and a structured, mid-weight feel. Ribbed collar, cuffs and hem hold their shape for a clean, polished look.",
-  "care": "Machine wash cold on a gentle cycle, dry flat and cool iron if needed."
+  "care": "Machine wash cold on a gentle cycle, dry flat and cool iron if needed.",
+  "images": [
+   "images/11-1.jpg",
+   "images/11-2.jpg"
+  ]
  },
  {
   "id": 12,
@@ -123,7 +147,11 @@
   "category": "Polos",
   "description": "A short-sleeve knit polo in deep dark brown, crafted with a fine cable-knit texture, a classic polo collar and a short front zip. A small embroidered motif on the chest adds a quiet, refined detail. It offers a clean, tailored fit with ribbed trims at the cuffs and hem, making it suited to smart daytime outings and relaxed evenings alike.",
   "fabric": "Fine cable-knit with a soft, structured texture and a smooth, clean finish, finished with ribbed trims at the collar, cuffs and hem.",
-  "care": "Hand wash cold or gentle machine wash; dry flat and avoid direct heat."
+  "care": "Hand wash cold or gentle machine wash; dry flat and avoid direct heat.",
+  "images": [
+   "images/12-1.jpg",
+   "images/12-2.jpg"
+  ]
  },
  {
   "id": 13,
@@ -141,7 +169,11 @@
   "category": "Polos",
   "description": "A short-sleeve knit polo in deep black, with a classic polo collar and a refined half-zip front. The fine cable-knit texture adds quiet depth, while the tailored fit sits cleanly through the body. Finished with a small red embroidered emblem at the chest and ribbed trims. Wear it for smart daytime outings, evening dinners, or a polished weekend look.",
   "fabric": "Fine cable-knit with a soft, smooth hand feel and a structured yet breathable finish, with ribbed collar, cuffs, and hem.",
-  "care": "Machine wash cold on a gentle cycle, dry flat, and do not bleach."
+  "care": "Machine wash cold on a gentle cycle, dry flat, and do not bleach.",
+  "images": [
+   "images/13-1.jpg",
+   "images/13-2.jpg"
+  ]
  },
  {
   "id": 14,
@@ -159,7 +191,11 @@
   "category": "Knitwear",
   "description": "A refined crew-neck sweater in a soft beige tone, detailed with vertical cable-knit panels across the front. The fine, textured knit feels warm and comfortable, with a clean regular fit and ribbed neck, cuffs and hem. Wear it over a shirt or on its own for cool evenings, quiet gatherings and considered everyday dressing.",
   "fabric": "A fine, soft-feel knit with raised cable detailing on the front and a subtly textured finish on the sleeves. Mid-weight with a smooth, structured drape and ribbed trims for a neat finish.",
-  "care": "Hand wash cold or dry clean, dry flat and do not bleach."
+  "care": "Hand wash cold or dry clean, dry flat and do not bleach.",
+  "images": [
+   "images/14-1.jpg",
+   "images/14-2.jpg"
+  ]
  },
  {
   "id": 15,
@@ -177,7 +213,11 @@
   "category": "Knitwear",
   "description": "A classic crew-neck sweater in deep black, detailed with raised vertical cable-knit panels down the front. The mid-weight knit feels soft and structured, with a regular fit and ribbed cuffs and hem that sit cleanly. Wear it on its own with tailored trousers or layered under a coat for cooler evenings.",
   "fabric": "Mid-weight knit with a soft, textured finish. Raised vertical cable-knit panels run down the front, contrasted by a finer textured knit on the sleeves, with ribbed detailing at the crew neck, cuffs and hem.",
-  "care": "Hand wash cold or dry clean, dry flat and store folded."
+  "care": "Hand wash cold or dry clean, dry flat and store folded.",
+  "images": [
+   "images/15-1.jpg",
+   "images/15-2.jpg"
+  ]
  },
  {
   "id": 16,
@@ -195,7 +235,11 @@
   "category": "Knitwear",
   "description": "A refined crew-neck sweater in soft light grey, finished with vertical cable-knit panels at the front and a subtly textured knit across the sleeves. It offers a comfortable, regular fit with ribbed trims at the neck, cuffs and hem for a clean, structured finish. Warm yet easy to layer, it is made for cool evenings, relaxed gatherings and understated everyday dressing.",
   "fabric": "Soft, mid-weight knit with a smooth body, raised cable-knit detailing at the front and a fine textured pattern on the sleeves. Ribbed trims add structure, with a clean, premium finish throughout.",
-  "care": "Hand wash cold or dry clean. Dry flat and do not tumble dry."
+  "care": "Hand wash cold or dry clean. Dry flat and do not tumble dry.",
+  "images": [
+   "images/16-1.jpg",
+   "images/16-2.jpg"
+  ]
  },
  {
   "id": 17,
@@ -213,7 +257,11 @@
   "category": "Knitwear",
   "description": "A refined mock-neck sweater in soft grey, finished with a wide cream stripe across the chest and sleeves for a clean, understated contrast. The smooth, textured knit and ribbed neckline, cuffs and hem offer gentle warmth and a comfortable regular fit. Wear it with tailored trousers for smart-casual days and cool evenings.",
   "fabric": "Soft, smooth knit with a fine textured finish and a comfortable mid-weight feel, finished with ribbed trims at the neckline, cuffs and hem.",
-  "care": "Hand wash cold with mild detergent, dry flat in shade, and do not bleach or tumble dry."
+  "care": "Hand wash cold with mild detergent, dry flat in shade, and do not bleach or tumble dry.",
+  "images": [
+   "images/17-1.jpg",
+   "images/17-2.jpg"
+  ]
  },
  {
   "id": 18,
@@ -231,7 +279,11 @@
   "category": "Knitwear",
   "description": "A refined mock-neck sweater in warm camel, broken by wide cream stripes across the chest and sleeves. The fine ribbed knit feels soft and smooth, with a regular fit that sits cleanly without bulk. A small gold-tone detail adds a quiet finishing touch. Wear it for cool evenings, smart-casual days and understated winter layering.",
   "fabric": "Fine ribbed knit with a smooth, soft hand-feel and a clean, structured finish. Mid-weight with a comfortable drape, finished with ribbed trims at the mock neck, cuffs and hem.",
-  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade."
+  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade.",
+  "images": [
+   "images/18-1.jpg",
+   "images/18-2.jpg"
+  ]
  },
  {
   "id": 19,
@@ -249,7 +301,11 @@
   "category": "Winter",
   "description": "A refined crew-neck sweater in a fine vertical rib knit, with a soft, lightly brushed finish and clean raglan shoulders. It sits in a regular, easy fit with ribbed cuffs and hem for a neat, tailored finish. Warm without weight, it layers quietly over a shirt or stands alone with tailored trousers for cooler days and refined evenings.",
   "fabric": "Fine rib knit with a soft, lightly brushed surface and a smooth, mid-weight feel. Clean ribbed trims at the neck, cuffs and hem.",
-  "care": "Hand wash cold with mild detergent, dry flat and do not bleach."
+  "care": "Hand wash cold with mild detergent, dry flat and do not bleach.",
+  "images": [
+   "images/19-1.jpg",
+   "images/19-2.jpg"
+  ]
  },
  {
   "id": 20,
@@ -267,7 +323,11 @@
   "category": "Winter",
   "description": "A refined crew-neck sweater in a deep burgundy, knitted with a clean vertical rib for subtle texture and warmth. The soft, mid-weight knit sits in a regular, comfortable fit with raglan sleeves and ribbed cuffs and hem. Wear it on its own with tailored trousers for a polished look, or layered over a shirt on cooler days.",
   "fabric": "Soft, mid-weight ribbed knit with a smooth, slightly brushed finish and a fine vertical rib texture throughout. The knit feels warm and substantial, yet flexible, with neat ribbing at the neckline, cuffs and hem for a clean, structured finish.",
-  "care": "Hand wash cold with mild detergent, dry flat, and do not bleach or tumble dry."
+  "care": "Hand wash cold with mild detergent, dry flat, and do not bleach or tumble dry.",
+  "images": [
+   "images/20-1.jpg",
+   "images/20-2.jpg"
+  ]
  },
  {
   "id": 21,
@@ -285,7 +345,11 @@
   "category": "Winter",
   "description": "A classic crew-neck sweater in a warm beige ribbed knit, finished with raglan shoulders and ribbed cuffs and hem. It has a soft, textured feel and a clean regular fit that sits neatly on its own or layered over a shirt. Made for cooler days, quiet evenings and refined everyday wear.",
   "fabric": "Soft ribbed knit with a fine vertical texture and a smooth, warm finish. A comfortable mid-weight knit with ribbed trims at the neck, cuffs and hem.",
-  "care": "Hand wash cold or dry clean, dry flat and store folded."
+  "care": "Hand wash cold or dry clean, dry flat and store folded.",
+  "images": [
+   "images/21-1.jpg",
+   "images/21-2.jpg"
+  ]
  },
  {
   "id": 22,
@@ -299,7 +363,11 @@
   "category": "Polos",
   "description": "A short-sleeve knit polo in soft sky blue and cream stripes, with a classic polo collar and an open V placket. The fine, smooth knit feels light and breathable, with a regular fit and ribbed cuffs and hem that hold their shape. Made for relaxed days, warm afternoons and effortless smart-casual looks.",
   "fabric": "Fine, smooth knit with a light, breathable feel and a clean striped finish. Ribbed trims at the collar, cuffs and hem add gentle structure while keeping the silhouette soft and refined.",
-  "care": "Machine wash cold on a gentle cycle, dry flat away from direct sunlight."
+  "care": "Machine wash cold on a gentle cycle, dry flat away from direct sunlight.",
+  "images": [
+   "images/22-1.jpg",
+   "images/22-2.jpg"
+  ]
  },
  {
   "id": 23,
@@ -317,7 +385,11 @@
   "category": "Polos",
   "description": "A short-sleeve knit polo in bold navy and white stripes, with a classic polo collar and a clean ribbed hem. The fine knit feels smooth and structured, with a neat regular fit that sits comfortably through the body. Wear it with tailored trousers or chinos for daytime occasions, smart-casual evenings, and relaxed weekends.",
   "fabric": "Fine, smooth knit with a soft, structured hand feel and a clean ribbed finish at the collar and hem.",
-  "care": "Machine wash cold on a gentle cycle, reshape and dry flat."
+  "care": "Machine wash cold on a gentle cycle, reshape and dry flat.",
+  "images": [
+   "images/23-1.jpg",
+   "images/23-2.jpg"
+  ]
  },
  {
   "id": 24,
@@ -335,7 +407,11 @@
   "category": "Polos",
   "description": "A short-sleeve knit polo in bold burgundy and white vertical stripes, finished with a solid burgundy collar and ribbed cuffs and hem. The fine, smooth knit feels soft and breathable, with a clean, regular fit that sits neatly at the waist. Wear it for relaxed daytime occasions, smart-casual gatherings, and warm-weather outings with light trousers.",
   "fabric": "Fine-gauge knit with a smooth, soft finish and a light, breathable feel. Ribbed trims at the collar, cuffs, and hem give the piece a neat, structured finish.",
-  "care": "Machine wash cold on a gentle cycle and dry flat in the shade."
+  "care": "Machine wash cold on a gentle cycle and dry flat in the shade.",
+  "images": [
+   "images/24-1.jpg",
+   "images/24-2.jpg"
+  ]
  },
  {
   "id": 25,
@@ -353,7 +429,10 @@
   "category": "Knitwear",
   "description": "A refined cable-knit sweater in deep burgundy, cut in a regular fit with a quarter-zip mock neck for easy layering. The textured cable pattern, ribbed cuffs and hem, and subtle chest embroidery give it a soft, substantial feel with a clean, polished finish. Wear it over a tee or shirt for cool evenings, smart-casual days, and understated winter layering.",
   "fabric": "Soft, mid-weight cable-knit with a defined textured pattern, smooth ribbed collar, cuffs and hem, and a clean, structured finish.",
-  "care": "Hand wash cold or machine wash on a gentle cycle, dry flat and do not bleach."
+  "care": "Hand wash cold or machine wash on a gentle cycle, dry flat and do not bleach.",
+  "images": [
+   "images/25-1.jpg"
+  ]
  },
  {
   "id": 26,
@@ -371,7 +450,10 @@
   "category": "Knitwear",
   "description": "A cream cable-knit sweater with a quarter-zip stand collar, a refined zip detail, and a small embroidered motif on the chest. The soft, textured knit offers comfortable warmth in a clean, regular fit with ribbed cuffs and hem. Wear it over a tee for cool evenings, relaxed gatherings, or understated daytime layering.",
   "fabric": "Soft cable-knit texture with a warm, smooth finish, ribbed cuffs and hem, and a structured quarter-zip collar.",
-  "care": "Hand wash cold or dry clean; dry flat and avoid tumble drying."
+  "care": "Hand wash cold or dry clean; dry flat and avoid tumble drying.",
+  "images": [
+   "images/26-1.jpg"
+  ]
  },
  {
   "id": 27,
@@ -389,7 +471,10 @@
   "category": "Knitwear",
   "description": "A refined cable-knit sweater in deep navy, with a stand collar and a smooth quarter zip finished with a tan leather pull. The textured cable pattern, ribbed cuffs and hem, and small embroidered chest detail give it a warm, structured feel with a clean, regular fit. Layer it over a tee or shirt for cool evenings, smart-casual days, and quiet winter outings.",
   "fabric": "Mid-weight cable knit with a soft, textured hand feel and a smooth, structured finish. Ribbed trims at the cuffs and hem hold their shape.",
-  "care": "Gentle cold wash, dry flat, and do not tumble dry."
+  "care": "Gentle cold wash, dry flat, and do not tumble dry.",
+  "images": [
+   "images/27-1.jpg"
+  ]
  },
  {
   "id": 28,
@@ -407,7 +492,10 @@
   "category": "Pants",
   "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
   "fabric": "Fine ribbed knit with a smooth, even texture and a soft, breathable feel. Lightweight with gentle stretch and a clean, structured drape.",
-  "care": "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade."
+  "care": "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade.",
+  "images": [
+   "images/28-1.jpg"
+  ]
  },
  {
   "id": 29,
@@ -425,7 +513,10 @@
   "category": "Pants",
   "description": "A relaxed baggy jogger in soft white, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
   "fabric": "Soft, fine-ribbed knit with a smooth, breathable feel and a light, comfortable weight.",
-  "care": "Machine wash cold with like colours and dry in the shade."
+  "care": "Machine wash cold with like colours and dry in the shade.",
+  "images": [
+   "images/29-1.jpg"
+  ]
  },
  {
   "id": 30,
@@ -443,7 +534,10 @@
   "category": "Pants",
   "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
   "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy feel, with a clean, structured drape.",
-  "care": "Machine wash cold with like colours, do not bleach, and dry in shade."
+  "care": "Machine wash cold with like colours, do not bleach, and dry in shade.",
+  "images": [
+   "images/30-1.jpg"
+  ]
  },
  {
   "id": 31,
@@ -461,7 +555,10 @@
   "category": "Pants",
   "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
   "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy hand feel. Lightweight and breathable, with a clean, close-knit structure that holds its shape.",
-  "care": "Machine wash cold with like colours and dry in the shade."
+  "care": "Machine wash cold with like colours and dry in the shade.",
+  "images": [
+   "images/31-1.jpg"
+  ]
  },
  {
   "id": 32,
@@ -479,7 +576,10 @@
   "category": "Pants",
   "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
   "fabric": "Fine ribbed knit with a smooth, soft finish and a light, breathable feel, with gentle stretch that holds its shape.",
-  "care": "Machine wash cold on a gentle cycle and dry in shade."
+  "care": "Machine wash cold on a gentle cycle and dry in shade.",
+  "images": [
+   "images/32-1.jpg"
+  ]
  },
  {
   "id": 33,
@@ -498,6 +598,9 @@
   "category": "Pants",
   "description": "A relaxed wide-leg track pant in deep black, finished with white side stripes and a bold white graphic print down the legs. The elasticated drawstring waist and loose, straight fit offer easy comfort and effortless movement. Made for relaxed days, casual outings, and understated street styling with a simple top and clean trainers.",
   "fabric": "Soft, smooth sweat fabric with a matte finish and a comfortable medium weight that drapes cleanly in a wide-leg silhouette.",
-  "care": "Machine wash cold with similar colours, do not bleach, and line dry in shade."
+  "care": "Machine wash cold with similar colours, do not bleach, and line dry in shade.",
+  "images": [
+   "images/33-1.jpg"
+  ]
  }
 ]
