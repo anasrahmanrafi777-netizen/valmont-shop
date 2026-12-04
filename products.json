@@ -390,5 +390,114 @@
     "description": "A refined cable-knit sweater in deep navy, with a stand collar and a smooth quarter zip finished with a tan leather pull. The textured cable pattern, ribbed cuffs and hem, and small embroidered chest detail give it a warm, structured feel with a clean, regular fit. Layer it over a tee or shirt for cool evenings, smart-casual days, and quiet winter outings.",
     "fabric": "Mid-weight cable knit with a soft, textured hand feel and a smooth, structured finish. Ribbed trims at the cuffs and hem hold their shape.",
     "care": "Gentle cold wash, dry flat, and do not tumble dry."
+  },
+  {
+    "id": 28,
+    "name": "Premium Ribbed Knit Tank Top — Black",
+    "price": 990,
+    "compare_price": 1199,
+    "sizes": "M, L, XL",
+    "size_stock": {
+      "L": 10,
+      "M": 10,
+      "XL": 11
+    },
+    "sku": "VLM-KNT-BLK-004",
+    "color_label": "Black",
+    "category": "Knitwear",
+    "description": "A sleeveless ribbed knit tank in deep black, cut close to the body with a clean round neckline. The fine rib texture feels smooth and breathable against the skin, with a gentle stretch that moves with you. Wear it on its own in warm weather, or as a refined layer beneath an open shirt or jacket.",
+    "fabric": "Fine ribbed knit with a smooth, even texture and a soft, breathable feel. Lightweight with gentle stretch and a clean, structured drape.",
+    "care": "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade."
+  },
+  {
+    "id": 29,
+    "name": "Premium Ribbed Knit Tank Top — White",
+    "price": 990,
+    "compare_price": 1199,
+    "sizes": "M, L, XL",
+    "size_stock": {
+      "L": 12,
+      "M": 13,
+      "XL": 10
+    },
+    "sku": "VLM-KNT-WHT-001",
+    "color_label": "White",
+    "category": "Knitwear",
+    "description": "A clean white ribbed tank top with a rounded neckline and a close, comfortable fit. The fine ribbed knit feels soft and breathable against the skin, with gentle stretch that moves with you. Wear it on its own in warm weather, or as a refined layer beneath shirts and knitwear.",
+    "fabric": "Soft, fine-ribbed knit with a smooth, breathable feel and a light, comfortable weight.",
+    "care": "Machine wash cold with like colours and dry in the shade."
+  },
+  {
+    "id": 30,
+    "name": "Premium Ribbed Knit Tank Top — Black",
+    "price": 990,
+    "compare_price": 1890,
+    "sizes": "M, L, XL",
+    "size_stock": {
+      "L": 11,
+      "M": 10,
+      "XL": 11
+    },
+    "sku": "VLM-KNT-BLK-005",
+    "color_label": "Black",
+    "category": "Knitwear",
+    "description": "A sleeveless ribbed knit tank in deep black with a classic round neck and a fine ribbed texture. It sits close to the body with a smooth, flexible feel that moves easily. Wear it on its own in warm weather or layered under a shirt or jacket for a refined, understated look.",
+    "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy hand feel. Lightweight and breathable, with a clean, close-knit structure that holds its shape.",
+    "care": "Machine wash cold with like colours, do not bleach, and dry in shade."
+  },
+  {
+    "id": 31,
+    "name": "Premium Ribbed Knit Tank Top — Black",
+    "price": 990,
+    "compare_price": 1199,
+    "sizes": "M, L, XL",
+    "size_stock": {
+      "L": 11,
+      "M": 12,
+      "XL": 8
+    },
+    "sku": "VLM-KNT-BLK-006",
+    "color_label": "Black",
+    "category": "Knitwear",
+    "description": "A clean, sleeveless knit tank in deep black with a classic round neck and a fine ribbed texture. It sits close to the body with a smooth, flexible feel that moves easily. Wear it on its own in warm weather or layered under a shirt or jacket for a refined, understated look.",
+    "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy hand feel. Lightweight and breathable, with a clean, close-knit structure that holds its shape.",
+    "care": "Machine wash cold with like colours and dry in the shade."
+  },
+  {
+    "id": 32,
+    "name": "Premium Ribbed Knit Tank Top — Black",
+    "price": 990,
+    "compare_price": 1990,
+    "sizes": "M, L, XL",
+    "size_stock": {
+      "L": 11,
+      "M": 10,
+      "XL": 9
+    },
+    "sku": "VLM-KNT-BLK-007",
+    "color_label": "Black",
+    "category": "Knitwear",
+    "description": "A sleeveless ribbed knit tank in deep black, with a clean round neck and a close, athletic fit. The fine ribbed texture feels smooth and breathable against the skin, with gentle stretch for ease of movement. Wear it on its own in warm weather, or as a refined layer beneath an open shirt or jacket.",
+    "fabric": "Fine ribbed knit with a smooth, soft finish and a light, breathable feel, with gentle stretch that holds its shape.",
+    "care": "Machine wash cold on a gentle cycle and dry in shade."
+  },
+  {
+    "id": 33,
+    "name": "Premium Graphic Wide-Leg Track Pants — Black",
+    "price": 990,
+    "compare_price": 1199,
+    "sizes": "30, 32, 34, 36",
+    "size_stock": {
+      "30": 9,
+      "32": 8,
+      "34": 7,
+      "36": 11
+    },
+    "sku": "VLM-PNT-BLK-001",
+    "color_label": "Black",
+    "category": "Pants",
+    "description": "A relaxed wide-leg track pant in deep black, finished with white side stripes and a bold white graphic print down the legs. The elasticated drawstring waist and loose, straight fit offer easy comfort and effortless movement. Made for relaxed days, casual outings, and understated street styling with a simple top and clean trainers.",
+    "fabric": "Soft, smooth sweat fabric with a matte finish and a comfortable medium weight that drapes cleanly in a wide-leg silhouette.",
+    "care": "Machine wash cold with similar colours, do not bleach, and line dry in shade."
   }
 ]
