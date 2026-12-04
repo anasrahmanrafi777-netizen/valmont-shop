@@ -1,503 +1,503 @@
 [
-  {
-    "id": 2,
-    "name": "Premium Cable-Knit Crew Sweater — Offwhite",
-    "price": 1990,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 0,
-      "M": 0,
-      "XL": 0
-    },
-    "sku": "VLM-KNT-OFW-001",
-    "color_label": "Offwhite",
-    "category": "Knitwear",
-    "description": "A classic crew-neck sweater in a timeless cable knit, made for quiet, considered dressing. It feels soft and warm against the skin, with a relaxed yet refined fit that layers easily over a shirt. Wear it for cool evenings, weekend gatherings, and understated days at work.",
-    "fabric": "Soft, substantial cable knit with a smooth, refined finish and a warm, comfortable weight that holds its shape.",
-    "care": "Hand wash cold with mild detergent, dry flat, and do not tumble dry."
+ {
+  "id": 2,
+  "name": "Premium Cable-Knit Crew Sweater — Offwhite",
+  "price": 1990,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 0,
+   "M": 0,
+   "XL": 0
   },
-  {
-    "id": 6,
-    "name": "Premium Contrast-Trim Crew Sweater — Cream",
-    "price": 890,
-    "compare_price": 990,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 9,
-      "M": 12,
-      "XL": 10
-    },
-    "sku": "VLM-KNT-CRM-002",
-    "color_label": "Cream with Brown Trim",
-    "category": "Knitwear",
-    "description": "A relaxed crew-neck sweater in soft cream, finished with subtle brown trim at the neck, cuffs and hem. The smooth knit feels warm and comfortable, with a dropped shoulder and an easy, relaxed fit. Made for quiet days, layered looks and cool evenings.",
-    "fabric": "A smooth, soft knit with a clean, even texture and a comfortable mid-weight feel. Ribbed crew neck, cuffs and hem add structure and a neat, refined finish.",
-    "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade."
+  "sku": "VLM-KNT-OFW-001",
+  "color_label": "Offwhite",
+  "category": "Knitwear",
+  "description": "A classic crew-neck sweater in a timeless cable knit, made for quiet, considered dressing. It feels soft and warm against the skin, with a relaxed yet refined fit that layers easily over a shirt. Wear it for cool evenings, weekend gatherings, and understated days at work.",
+  "fabric": "Soft, substantial cable knit with a smooth, refined finish and a warm, comfortable weight that holds its shape.",
+  "care": "Hand wash cold with mild detergent, dry flat, and do not tumble dry."
+ },
+ {
+  "id": 6,
+  "name": "Premium Contrast-Trim Crew Sweater — Cream",
+  "price": 890,
+  "compare_price": 990,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 9,
+   "M": 12,
+   "XL": 10
   },
-  {
-    "id": 7,
-    "name": "Premium Contrast-Trim Crew Sweater — Charcoal Grey",
-    "price": 890,
-    "compare_price": 990,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 0,
-      "M": 0,
-      "XL": 0
-    },
-    "sku": "VLM-KNT-CHA-001",
-    "color_label": "Charcoal Grey",
-    "category": "Knitwear",
-    "description": "A relaxed crew-neck sweater in deep charcoal grey, finished with crisp white contrast trim at the neck, cuffs and hem. The smooth, fine knit feels soft and substantial, with a dropped-shoulder fit that sits comfortably over the body. Wear it with tailored trousers for a refined everyday look, or with denim for relaxed cooler days.",
-    "fabric": "Smooth, fine-gauge knit with a soft, clean finish and a comfortable mid-weight feel. Ribbed detailing at the crew neck, cuffs and hem adds structure and shape retention.",
-    "care": "Hand wash cold or dry clean; dry flat and do not tumble dry."
+  "sku": "VLM-KNT-CRM-002",
+  "color_label": "Cream with Brown Trim",
+  "category": "Knitwear",
+  "description": "A relaxed crew-neck sweater in soft cream, finished with subtle brown trim at the neck, cuffs and hem. The smooth knit feels warm and comfortable, with a dropped shoulder and an easy, relaxed fit. Made for quiet days, layered looks and cool evenings.",
+  "fabric": "A smooth, soft knit with a clean, even texture and a comfortable mid-weight feel. Ribbed crew neck, cuffs and hem add structure and a neat, refined finish.",
+  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade."
+ },
+ {
+  "id": 7,
+  "name": "Premium Contrast-Trim Crew Sweater — Charcoal Grey",
+  "price": 890,
+  "compare_price": 990,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 0,
+   "M": 0,
+   "XL": 0
   },
-  {
-    "id": 8,
-    "name": "Premium Brushed Crew-Neck Sweater — Black",
-    "price": 890,
-    "compare_price": 1010,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 13,
-      "M": 10,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-BLK-001",
-    "color_label": "Black",
-    "category": "Knitwear",
-    "description": "A classic crew-neck sweater in deep black, knitted with a soft, brushed finish. It has a relaxed, slightly oversized fit with ribbed trims at the neck, cuffs and hem for a clean, structured shape. Warm and comfortable without feeling heavy, it pairs easily with tailored trousers or denim for cool evenings and understated everyday wear.",
-    "fabric": "Soft brushed knit with a smooth, slightly fuzzy surface and a warm mid-weight feel, finished with fine ribbing at the crew neck, cuffs and hem.",
-    "care": "Hand wash cold or dry clean; dry flat and keep away from direct heat."
+  "sku": "VLM-KNT-CHA-001",
+  "color_label": "Charcoal Grey",
+  "category": "Knitwear",
+  "description": "A relaxed crew-neck sweater in deep charcoal grey, finished with crisp white contrast trim at the neck, cuffs and hem. The smooth, fine knit feels soft and substantial, with a dropped-shoulder fit that sits comfortably over the body. Wear it with tailored trousers for a refined everyday look, or with denim for relaxed cooler days.",
+  "fabric": "Smooth, fine-gauge knit with a soft, clean finish and a comfortable mid-weight feel. Ribbed detailing at the crew neck, cuffs and hem adds structure and shape retention.",
+  "care": "Hand wash cold or dry clean; dry flat and do not tumble dry."
+ },
+ {
+  "id": 8,
+  "name": "Premium Brushed Crew-Neck Sweater — Black",
+  "price": 890,
+  "compare_price": 1010,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 13,
+   "M": 10,
+   "XL": 11
   },
-  {
-    "id": 10,
-    "name": "Premium Textured Crew Neck Sweater — Royal Blue",
-    "price": 890,
-    "compare_price": 1010,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 11,
-      "XL": 12
-    },
-    "sku": "VLM-KNT-ROY-001",
-    "color_label": "Royal Blue",
-    "category": "Knitwear",
-    "description": "A relaxed crew-neck sweater in vivid royal blue, knitted with a soft, fluffy textured surface. It sits with an easy, slightly relaxed fit and ribbed trims at the neck, cuffs and hem. Warm and comfortable without feeling heavy, it pairs quietly with light trousers for cooler days and evenings.",
-    "fabric": "Soft, fluffy textured knit with a brushed, slightly looped surface and a warm mid-weight feel. Finished with ribbed detailing at the crew neckline, cuffs and hem.",
-    "care": "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry."
+  "sku": "VLM-KNT-BLK-001",
+  "color_label": "Black",
+  "category": "Knitwear",
+  "description": "A classic crew-neck sweater in deep black, knitted with a soft, brushed finish. It has a relaxed, slightly oversized fit with ribbed trims at the neck, cuffs and hem for a clean, structured shape. Warm and comfortable without feeling heavy, it pairs easily with tailored trousers or denim for cool evenings and understated everyday wear.",
+  "fabric": "Soft brushed knit with a smooth, slightly fuzzy surface and a warm mid-weight feel, finished with fine ribbing at the crew neck, cuffs and hem.",
+  "care": "Hand wash cold or dry clean; dry flat and keep away from direct heat."
+ },
+ {
+  "id": 10,
+  "name": "Premium Textured Crew Neck Sweater — Royal Blue",
+  "price": 890,
+  "compare_price": 1010,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 11,
+   "XL": 12
   },
-  {
-    "id": 11,
-    "name": "Premium Cable-Knit Zip Polo — Navy",
-    "price": 690,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 9,
-      "M": 10,
-      "XL": 10
-    },
-    "sku": "VLM-KNT-NVY-001",
-    "color_label": "Navy",
-    "category": "Polos",
-    "description": "A short-sleeve cable-knit polo in deep navy, finished with a classic collar and a short front zip. The textured knit feels soft and structured, with a clean, tailored fit through the body and sleeves. A small red embroidered detail at the chest adds a quiet touch of character. Wear it with light trousers for smart daytime outings or relaxed evenings.",
-    "fabric": "Fine cable-knit with a soft, smooth finish and a structured, mid-weight feel. Ribbed collar, cuffs and hem hold their shape for a clean, polished look.",
-    "care": "Machine wash cold on a gentle cycle, dry flat and cool iron if needed."
+  "sku": "VLM-KNT-ROY-001",
+  "color_label": "Royal Blue",
+  "category": "Knitwear",
+  "description": "A relaxed crew-neck sweater in vivid royal blue, knitted with a soft, fluffy textured surface. It sits with an easy, slightly relaxed fit and ribbed trims at the neck, cuffs and hem. Warm and comfortable without feeling heavy, it pairs quietly with light trousers for cooler days and evenings.",
+  "fabric": "Soft, fluffy textured knit with a brushed, slightly looped surface and a warm mid-weight feel. Finished with ribbed detailing at the crew neckline, cuffs and hem.",
+  "care": "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry."
+ },
+ {
+  "id": 11,
+  "name": "Premium Cable-Knit Zip Polo — Navy",
+  "price": 690,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 9,
+   "M": 10,
+   "XL": 10
   },
-  {
-    "id": 12,
-    "name": "Premium Cable-Knit Zip Polo — Dark Brown",
-    "price": 690,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 10,
-      "XL": 13
-    },
-    "sku": "VLM-KNT-DBR-001",
-    "color_label": "Dark Brown",
-    "category": "Polos",
-    "description": "A short-sleeve knit polo in deep dark brown, crafted with a fine cable-knit texture, a classic polo collar and a short front zip. A small embroidered motif on the chest adds a quiet, refined detail. It offers a clean, tailored fit with ribbed trims at the cuffs and hem, making it suited to smart daytime outings and relaxed evenings alike.",
-    "fabric": "Fine cable-knit with a soft, structured texture and a smooth, clean finish, finished with ribbed trims at the collar, cuffs and hem.",
-    "care": "Hand wash cold or gentle machine wash; dry flat and avoid direct heat."
+  "sku": "VLM-KNT-NVY-001",
+  "color_label": "Navy",
+  "category": "Polos",
+  "description": "A short-sleeve cable-knit polo in deep navy, finished with a classic collar and a short front zip. The textured knit feels soft and structured, with a clean, tailored fit through the body and sleeves. A small red embroidered detail at the chest adds a quiet touch of character. Wear it with light trousers for smart daytime outings or relaxed evenings.",
+  "fabric": "Fine cable-knit with a soft, smooth finish and a structured, mid-weight feel. Ribbed collar, cuffs and hem hold their shape for a clean, polished look.",
+  "care": "Machine wash cold on a gentle cycle, dry flat and cool iron if needed."
+ },
+ {
+  "id": 12,
+  "name": "Premium Cable-Knit Zip Polo — Dark Brown",
+  "price": 690,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 10,
+   "XL": 13
   },
-  {
-    "id": 13,
-    "name": "Premium Cable-Knit Zip Polo — Black",
-    "price": 690,
-    "compare_price": 0,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 10,
-      "XL": 10
-    },
-    "sku": "VLM-KNT-BLK-002",
-    "color_label": "Black",
-    "category": "Polos",
-    "description": "A short-sleeve knit polo in deep black, with a classic polo collar and a refined half-zip front. The fine cable-knit texture adds quiet depth, while the tailored fit sits cleanly through the body. Finished with a small red embroidered emblem at the chest and ribbed trims. Wear it for smart daytime outings, evening dinners, or a polished weekend look.",
-    "fabric": "Fine cable-knit with a soft, smooth hand feel and a structured yet breathable finish, with ribbed collar, cuffs, and hem.",
-    "care": "Machine wash cold on a gentle cycle, dry flat, and do not bleach."
+  "sku": "VLM-KNT-DBR-001",
+  "color_label": "Dark Brown",
+  "category": "Polos",
+  "description": "A short-sleeve knit polo in deep dark brown, crafted with a fine cable-knit texture, a classic polo collar and a short front zip. A small embroidered motif on the chest adds a quiet, refined detail. It offers a clean, tailored fit with ribbed trims at the cuffs and hem, making it suited to smart daytime outings and relaxed evenings alike.",
+  "fabric": "Fine cable-knit with a soft, structured texture and a smooth, clean finish, finished with ribbed trims at the collar, cuffs and hem.",
+  "care": "Hand wash cold or gentle machine wash; dry flat and avoid direct heat."
+ },
+ {
+  "id": 13,
+  "name": "Premium Cable-Knit Zip Polo — Black",
+  "price": 690,
+  "compare_price": 0,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 10,
+   "XL": 10
   },
-  {
-    "id": 14,
-    "name": "Premium Cable-Knit Crew Sweater — Beige",
-    "price": 890,
-    "compare_price": 1090,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 11,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-BEI-001",
-    "color_label": "Beige",
-    "category": "Knitwear",
-    "description": "A refined crew-neck sweater in a soft beige tone, detailed with vertical cable-knit panels across the front. The fine, textured knit feels warm and comfortable, with a clean regular fit and ribbed neck, cuffs and hem. Wear it over a shirt or on its own for cool evenings, quiet gatherings and considered everyday dressing.",
-    "fabric": "A fine, soft-feel knit with raised cable detailing on the front and a subtly textured finish on the sleeves. Mid-weight with a smooth, structured drape and ribbed trims for a neat finish.",
-    "care": "Hand wash cold or dry clean, dry flat and do not bleach."
+  "sku": "VLM-KNT-BLK-002",
+  "color_label": "Black",
+  "category": "Polos",
+  "description": "A short-sleeve knit polo in deep black, with a classic polo collar and a refined half-zip front. The fine cable-knit texture adds quiet depth, while the tailored fit sits cleanly through the body. Finished with a small red embroidered emblem at the chest and ribbed trims. Wear it for smart daytime outings, evening dinners, or a polished weekend look.",
+  "fabric": "Fine cable-knit with a soft, smooth hand feel and a structured yet breathable finish, with ribbed collar, cuffs, and hem.",
+  "care": "Machine wash cold on a gentle cycle, dry flat, and do not bleach."
+ },
+ {
+  "id": 14,
+  "name": "Premium Cable-Knit Crew Sweater — Beige",
+  "price": 890,
+  "compare_price": 1090,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 11,
+   "XL": 11
   },
-  {
-    "id": 15,
-    "name": "Premium Cable-Knit Crew Sweater — Black",
-    "price": 890,
-    "compare_price": 1090,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 11,
-      "M": 11,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-BLK-003",
-    "color_label": "Black",
-    "category": "Knitwear",
-    "description": "A classic crew-neck sweater in deep black, detailed with raised vertical cable-knit panels down the front. The mid-weight knit feels soft and structured, with a regular fit and ribbed cuffs and hem that sit cleanly. Wear it on its own with tailored trousers or layered under a coat for cooler evenings.",
-    "fabric": "Mid-weight knit with a soft, textured finish. Raised vertical cable-knit panels run down the front, contrasted by a finer textured knit on the sleeves, with ribbed detailing at the crew neck, cuffs and hem.",
-    "care": "Hand wash cold or dry clean, dry flat and store folded."
+  "sku": "VLM-KNT-BEI-001",
+  "color_label": "Beige",
+  "category": "Knitwear",
+  "description": "A refined crew-neck sweater in a soft beige tone, detailed with vertical cable-knit panels across the front. The fine, textured knit feels warm and comfortable, with a clean regular fit and ribbed neck, cuffs and hem. Wear it over a shirt or on its own for cool evenings, quiet gatherings and considered everyday dressing.",
+  "fabric": "A fine, soft-feel knit with raised cable detailing on the front and a subtly textured finish on the sleeves. Mid-weight with a smooth, structured drape and ribbed trims for a neat finish.",
+  "care": "Hand wash cold or dry clean, dry flat and do not bleach."
+ },
+ {
+  "id": 15,
+  "name": "Premium Cable-Knit Crew Sweater — Black",
+  "price": 890,
+  "compare_price": 1090,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 11,
+   "M": 11,
+   "XL": 11
   },
-  {
-    "id": 16,
-    "name": "Premium Cable-Knit Crew Sweater — Light Grey",
-    "price": 890,
-    "compare_price": 1090,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 8,
-      "XL": 10
-    },
-    "sku": "VLM-KNT-GRY-002",
-    "color_label": "Light Grey",
-    "category": "Knitwear",
-    "description": "A refined crew-neck sweater in soft light grey, finished with vertical cable-knit panels at the front and a subtly textured knit across the sleeves. It offers a comfortable, regular fit with ribbed trims at the neck, cuffs and hem for a clean, structured finish. Warm yet easy to layer, it is made for cool evenings, relaxed gatherings and understated everyday dressing.",
-    "fabric": "Soft, mid-weight knit with a smooth body, raised cable-knit detailing at the front and a fine textured pattern on the sleeves. Ribbed trims add structure, with a clean, premium finish throughout.",
-    "care": "Hand wash cold or dry clean. Dry flat and do not tumble dry."
+  "sku": "VLM-KNT-BLK-003",
+  "color_label": "Black",
+  "category": "Knitwear",
+  "description": "A classic crew-neck sweater in deep black, detailed with raised vertical cable-knit panels down the front. The mid-weight knit feels soft and structured, with a regular fit and ribbed cuffs and hem that sit cleanly. Wear it on its own with tailored trousers or layered under a coat for cooler evenings.",
+  "fabric": "Mid-weight knit with a soft, textured finish. Raised vertical cable-knit panels run down the front, contrasted by a finer textured knit on the sleeves, with ribbed detailing at the crew neck, cuffs and hem.",
+  "care": "Hand wash cold or dry clean, dry flat and store folded."
+ },
+ {
+  "id": 16,
+  "name": "Premium Cable-Knit Crew Sweater — Light Grey",
+  "price": 890,
+  "compare_price": 1090,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 8,
+   "XL": 10
   },
-  {
-    "id": 17,
-    "name": "Premium Striped Mock-Neck Knit Sweater — Grey & Cream",
-    "price": 890,
-    "compare_price": 4490,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 10,
-      "XL": 10
-    },
-    "sku": "VLM-KNT-GRY-003",
-    "color_label": "Grey & Cream",
-    "category": "Knitwear",
-    "description": "A refined mock-neck sweater in soft grey, finished with a wide cream stripe across the chest and sleeves for a clean, understated contrast. The smooth, textured knit and ribbed neckline, cuffs and hem offer gentle warmth and a comfortable regular fit. Wear it with tailored trousers for smart-casual days and cool evenings.",
-    "fabric": "Soft, smooth knit with a fine textured finish and a comfortable mid-weight feel, finished with ribbed trims at the neckline, cuffs and hem.",
-    "care": "Hand wash cold with mild detergent, dry flat in shade, and do not bleach or tumble dry."
+  "sku": "VLM-KNT-GRY-002",
+  "color_label": "Light Grey",
+  "category": "Knitwear",
+  "description": "A refined crew-neck sweater in soft light grey, finished with vertical cable-knit panels at the front and a subtly textured knit across the sleeves. It offers a comfortable, regular fit with ribbed trims at the neck, cuffs and hem for a clean, structured finish. Warm yet easy to layer, it is made for cool evenings, relaxed gatherings and understated everyday dressing.",
+  "fabric": "Soft, mid-weight knit with a smooth body, raised cable-knit detailing at the front and a fine textured pattern on the sleeves. Ribbed trims add structure, with a clean, premium finish throughout.",
+  "care": "Hand wash cold or dry clean. Dry flat and do not tumble dry."
+ },
+ {
+  "id": 17,
+  "name": "Premium Striped Mock-Neck Knit Sweater — Grey & Cream",
+  "price": 890,
+  "compare_price": 4490,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 10,
+   "XL": 10
   },
-  {
-    "id": 18,
-    "name": "Premium Striped Mock-Neck Knit Sweater — Camel",
-    "price": 890,
-    "compare_price": 0,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 8,
-      "M": 11,
-      "XL": 22
-    },
-    "sku": "VLM-KNT-CAM-001",
-    "color_label": "Camel & Cream",
-    "category": "Knitwear",
-    "description": "A refined mock-neck sweater in warm camel, broken by wide cream stripes across the chest and sleeves. The fine ribbed knit feels soft and smooth, with a regular fit that sits cleanly without bulk. A small gold-tone detail adds a quiet finishing touch. Wear it for cool evenings, smart-casual days and understated winter layering.",
-    "fabric": "Fine ribbed knit with a smooth, soft hand-feel and a clean, structured finish. Mid-weight with a comfortable drape, finished with ribbed trims at the mock neck, cuffs and hem.",
-    "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade."
+  "sku": "VLM-KNT-GRY-003",
+  "color_label": "Grey & Cream",
+  "category": "Knitwear",
+  "description": "A refined mock-neck sweater in soft grey, finished with a wide cream stripe across the chest and sleeves for a clean, understated contrast. The smooth, textured knit and ribbed neckline, cuffs and hem offer gentle warmth and a comfortable regular fit. Wear it with tailored trousers for smart-casual days and cool evenings.",
+  "fabric": "Soft, smooth knit with a fine textured finish and a comfortable mid-weight feel, finished with ribbed trims at the neckline, cuffs and hem.",
+  "care": "Hand wash cold with mild detergent, dry flat in shade, and do not bleach or tumble dry."
+ },
+ {
+  "id": 18,
+  "name": "Premium Striped Mock-Neck Knit Sweater — Camel",
+  "price": 890,
+  "compare_price": 0,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 8,
+   "M": 11,
+   "XL": 22
   },
-  {
-    "id": 19,
-    "name": "Premium Ribbed Knit Crew Sweater — Light Grey",
-    "price": 890,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 11,
-      "M": 13,
-      "XL": 13
-    },
-    "sku": "VLM-KNT-LGR-001",
-    "color_label": "Light Grey",
-    "category": "Winter",
-    "description": "A refined crew-neck sweater in a fine vertical rib knit, with a soft, lightly brushed finish and clean raglan shoulders. It sits in a regular, easy fit with ribbed cuffs and hem for a neat, tailored finish. Warm without weight, it layers quietly over a shirt or stands alone with tailored trousers for cooler days and refined evenings.",
-    "fabric": "Fine rib knit with a soft, lightly brushed surface and a smooth, mid-weight feel. Clean ribbed trims at the neck, cuffs and hem.",
-    "care": "Hand wash cold with mild detergent, dry flat and do not bleach."
+  "sku": "VLM-KNT-CAM-001",
+  "color_label": "Camel & Cream",
+  "category": "Knitwear",
+  "description": "A refined mock-neck sweater in warm camel, broken by wide cream stripes across the chest and sleeves. The fine ribbed knit feels soft and smooth, with a regular fit that sits cleanly without bulk. A small gold-tone detail adds a quiet finishing touch. Wear it for cool evenings, smart-casual days and understated winter layering.",
+  "fabric": "Fine ribbed knit with a smooth, soft hand-feel and a clean, structured finish. Mid-weight with a comfortable drape, finished with ribbed trims at the mock neck, cuffs and hem.",
+  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade."
+ },
+ {
+  "id": 19,
+  "name": "Premium Ribbed Knit Crew Sweater — Light Grey",
+  "price": 890,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 11,
+   "M": 13,
+   "XL": 13
   },
-  {
-    "id": 20,
-    "name": "Premium Ribbed Knit Crew Sweater — Burgundy",
-    "price": 890,
-    "compare_price": 0,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 9,
-      "M": 14,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-BUR-001",
-    "color_label": "Burgundy",
-    "category": "Winter",
-    "description": "A refined crew-neck sweater in a deep burgundy, knitted with a clean vertical rib for subtle texture and warmth. The soft, mid-weight knit sits in a regular, comfortable fit with raglan sleeves and ribbed cuffs and hem. Wear it on its own with tailored trousers for a polished look, or layered over a shirt on cooler days.",
-    "fabric": "Soft, mid-weight ribbed knit with a smooth, slightly brushed finish and a fine vertical rib texture throughout. The knit feels warm and substantial, yet flexible, with neat ribbing at the neckline, cuffs and hem for a clean, structured finish.",
-    "care": "Hand wash cold with mild detergent, dry flat, and do not bleach or tumble dry."
+  "sku": "VLM-KNT-LGR-001",
+  "color_label": "Light Grey",
+  "category": "Winter",
+  "description": "A refined crew-neck sweater in a fine vertical rib knit, with a soft, lightly brushed finish and clean raglan shoulders. It sits in a regular, easy fit with ribbed cuffs and hem for a neat, tailored finish. Warm without weight, it layers quietly over a shirt or stands alone with tailored trousers for cooler days and refined evenings.",
+  "fabric": "Fine rib knit with a soft, lightly brushed surface and a smooth, mid-weight feel. Clean ribbed trims at the neck, cuffs and hem.",
+  "care": "Hand wash cold with mild detergent, dry flat and do not bleach."
+ },
+ {
+  "id": 20,
+  "name": "Premium Ribbed Knit Crew Sweater — Burgundy",
+  "price": 890,
+  "compare_price": 0,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 9,
+   "M": 14,
+   "XL": 11
   },
-  {
-    "id": 21,
-    "name": "Premium Ribbed Knit Crew Sweater — Warm Beige",
-    "price": 890,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 15,
-      "M": 15,
-      "XL": 12
-    },
-    "sku": "VLM-KNT-BGE-001",
-    "color_label": "Warm Beige",
-    "category": "Winter",
-    "description": "A classic crew-neck sweater in a warm beige ribbed knit, finished with raglan shoulders and ribbed cuffs and hem. It has a soft, textured feel and a clean regular fit that sits neatly on its own or layered over a shirt. Made for cooler days, quiet evenings and refined everyday wear.",
-    "fabric": "Soft ribbed knit with a fine vertical texture and a smooth, warm finish. A comfortable mid-weight knit with ribbed trims at the neck, cuffs and hem.",
-    "care": "Hand wash cold or dry clean, dry flat and store folded."
+  "sku": "VLM-KNT-BUR-001",
+  "color_label": "Burgundy",
+  "category": "Winter",
+  "description": "A refined crew-neck sweater in a deep burgundy, knitted with a clean vertical rib for subtle texture and warmth. The soft, mid-weight knit sits in a regular, comfortable fit with raglan sleeves and ribbed cuffs and hem. Wear it on its own with tailored trousers for a polished look, or layered over a shirt on cooler days.",
+  "fabric": "Soft, mid-weight ribbed knit with a smooth, slightly brushed finish and a fine vertical rib texture throughout. The knit feels warm and substantial, yet flexible, with neat ribbing at the neckline, cuffs and hem for a clean, structured finish.",
+  "care": "Hand wash cold with mild detergent, dry flat, and do not bleach or tumble dry."
+ },
+ {
+  "id": 21,
+  "name": "Premium Ribbed Knit Crew Sweater — Warm Beige",
+  "price": 890,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 15,
+   "M": 15,
+   "XL": 12
   },
-  {
-    "id": 22,
-    "name": "Premium Striped Knit Polo — Sky Blue & Cream",
-    "price": 690,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {},
-    "sku": "VLM-KNT-BLU-001",
-    "color_label": "Sky Blue & Cream",
-    "category": "Polos",
-    "description": "A short-sleeve knit polo in soft sky blue and cream stripes, with a classic polo collar and an open V placket. The fine, smooth knit feels light and breathable, with a regular fit and ribbed cuffs and hem that hold their shape. Made for relaxed days, warm afternoons and effortless smart-casual looks.",
-    "fabric": "Fine, smooth knit with a light, breathable feel and a clean striped finish. Ribbed trims at the collar, cuffs and hem add gentle structure while keeping the silhouette soft and refined.",
-    "care": "Machine wash cold on a gentle cycle, dry flat away from direct sunlight."
+  "sku": "VLM-KNT-BGE-001",
+  "color_label": "Warm Beige",
+  "category": "Winter",
+  "description": "A classic crew-neck sweater in a warm beige ribbed knit, finished with raglan shoulders and ribbed cuffs and hem. It has a soft, textured feel and a clean regular fit that sits neatly on its own or layered over a shirt. Made for cooler days, quiet evenings and refined everyday wear.",
+  "fabric": "Soft ribbed knit with a fine vertical texture and a smooth, warm finish. A comfortable mid-weight knit with ribbed trims at the neck, cuffs and hem.",
+  "care": "Hand wash cold or dry clean, dry flat and store folded."
+ },
+ {
+  "id": 22,
+  "name": "Premium Striped Knit Polo — Sky Blue & Cream",
+  "price": 690,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {},
+  "sku": "VLM-KNT-BLU-001",
+  "color_label": "Sky Blue & Cream",
+  "category": "Polos",
+  "description": "A short-sleeve knit polo in soft sky blue and cream stripes, with a classic polo collar and an open V placket. The fine, smooth knit feels light and breathable, with a regular fit and ribbed cuffs and hem that hold their shape. Made for relaxed days, warm afternoons and effortless smart-casual looks.",
+  "fabric": "Fine, smooth knit with a light, breathable feel and a clean striped finish. Ribbed trims at the collar, cuffs and hem add gentle structure while keeping the silhouette soft and refined.",
+  "care": "Machine wash cold on a gentle cycle, dry flat away from direct sunlight."
+ },
+ {
+  "id": 23,
+  "name": "Premium Striped Knit Polo — Navy & White",
+  "price": 690,
+  "compare_price": 3490,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 0,
+   "M": 0,
+   "XL": 0
   },
-  {
-    "id": 23,
-    "name": "Premium Striped Knit Polo — Navy & White",
-    "price": 690,
-    "compare_price": 3490,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 11,
-      "M": 10,
-      "XL": 14
-    },
-    "sku": "VLM-KNT-NVY-002",
-    "color_label": "Navy & White",
-    "category": "Polos",
-    "description": "A short-sleeve knit polo in bold navy and white stripes, with a classic polo collar and a clean ribbed hem. The fine knit feels smooth and structured, with a neat regular fit that sits comfortably through the body. Wear it with tailored trousers or chinos for daytime occasions, smart-casual evenings, and relaxed weekends.",
-    "fabric": "Fine, smooth knit with a soft, structured hand feel and a clean ribbed finish at the collar and hem.",
-    "care": "Machine wash cold on a gentle cycle, reshape and dry flat."
+  "sku": "VLM-KNT-NVY-002",
+  "color_label": "Navy & White",
+  "category": "Polos",
+  "description": "A short-sleeve knit polo in bold navy and white stripes, with a classic polo collar and a clean ribbed hem. The fine knit feels smooth and structured, with a neat regular fit that sits comfortably through the body. Wear it with tailored trousers or chinos for daytime occasions, smart-casual evenings, and relaxed weekends.",
+  "fabric": "Fine, smooth knit with a soft, structured hand feel and a clean ribbed finish at the collar and hem.",
+  "care": "Machine wash cold on a gentle cycle, reshape and dry flat."
+ },
+ {
+  "id": 24,
+  "name": "Premium Striped Knit Polo — Burgundy & White",
+  "price": 690,
+  "compare_price": null,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 0,
+   "M": 0,
+   "XL": 0
   },
-  {
-    "id": 24,
-    "name": "Premium Striped Knit Polo — Burgundy & White",
-    "price": 690,
-    "compare_price": null,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 0,
-      "M": 0,
-      "XL": 0
-    },
-    "sku": "VLM-KNT-BUR-002",
-    "color_label": "Burgundy & White",
-    "category": "Polos",
-    "description": "A short-sleeve knit polo in bold burgundy and white vertical stripes, finished with a solid burgundy collar and ribbed cuffs and hem. The fine, smooth knit feels soft and breathable, with a clean, regular fit that sits neatly at the waist. Wear it for relaxed daytime occasions, smart-casual gatherings, and warm-weather outings with light trousers.",
-    "fabric": "Fine-gauge knit with a smooth, soft finish and a light, breathable feel. Ribbed trims at the collar, cuffs, and hem give the piece a neat, structured finish.",
-    "care": "Machine wash cold on a gentle cycle and dry flat in the shade."
+  "sku": "VLM-KNT-BUR-002",
+  "color_label": "Burgundy & White",
+  "category": "Polos",
+  "description": "A short-sleeve knit polo in bold burgundy and white vertical stripes, finished with a solid burgundy collar and ribbed cuffs and hem. The fine, smooth knit feels soft and breathable, with a clean, regular fit that sits neatly at the waist. Wear it for relaxed daytime occasions, smart-casual gatherings, and warm-weather outings with light trousers.",
+  "fabric": "Fine-gauge knit with a smooth, soft finish and a light, breathable feel. Ribbed trims at the collar, cuffs, and hem give the piece a neat, structured finish.",
+  "care": "Machine wash cold on a gentle cycle and dry flat in the shade."
+ },
+ {
+  "id": 25,
+  "name": "Premium Cable-Knit Quarter-Zip Sweater — Burgundy",
+  "price": 899,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 13,
+   "M": 13,
+   "XL": 13
   },
-  {
-    "id": 25,
-    "name": "Premium Cable-Knit Quarter-Zip Sweater — Burgundy",
-    "price": 899,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 13,
-      "M": 13,
-      "XL": 13
-    },
-    "sku": "VLM-KNT-BUR-003",
-    "color_label": "Burgundy",
-    "category": "Knitwear",
-    "description": "A refined cable-knit sweater in deep burgundy, cut in a regular fit with a quarter-zip mock neck for easy layering. The textured cable pattern, ribbed cuffs and hem, and subtle chest embroidery give it a soft, substantial feel with a clean, polished finish. Wear it over a tee or shirt for cool evenings, smart-casual days, and understated winter layering.",
-    "fabric": "Soft, mid-weight cable-knit with a defined textured pattern, smooth ribbed collar, cuffs and hem, and a clean, structured finish.",
-    "care": "Hand wash cold or machine wash on a gentle cycle, dry flat and do not bleach."
+  "sku": "VLM-KNT-BUR-003",
+  "color_label": "Burgundy",
+  "category": "Knitwear",
+  "description": "A refined cable-knit sweater in deep burgundy, cut in a regular fit with a quarter-zip mock neck for easy layering. The textured cable pattern, ribbed cuffs and hem, and subtle chest embroidery give it a soft, substantial feel with a clean, polished finish. Wear it over a tee or shirt for cool evenings, smart-casual days, and understated winter layering.",
+  "fabric": "Soft, mid-weight cable-knit with a defined textured pattern, smooth ribbed collar, cuffs and hem, and a clean, structured finish.",
+  "care": "Hand wash cold or machine wash on a gentle cycle, dry flat and do not bleach."
+ },
+ {
+  "id": 26,
+  "name": "Premium Cable-Knit Quarter-Zip Sweater — Cream",
+  "price": 899,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 12,
+   "M": 12,
+   "XL": 12
   },
-  {
-    "id": 26,
-    "name": "Premium Cable-Knit Quarter-Zip Sweater — Cream",
-    "price": 899,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 12,
-      "M": 12,
-      "XL": 12
-    },
-    "sku": "VLM-KNT-CRM-001",
-    "color_label": "Cream",
-    "category": "Knitwear",
-    "description": "A cream cable-knit sweater with a quarter-zip stand collar, a refined zip detail, and a small embroidered motif on the chest. The soft, textured knit offers comfortable warmth in a clean, regular fit with ribbed cuffs and hem. Wear it over a tee for cool evenings, relaxed gatherings, or understated daytime layering.",
-    "fabric": "Soft cable-knit texture with a warm, smooth finish, ribbed cuffs and hem, and a structured quarter-zip collar.",
-    "care": "Hand wash cold or dry clean; dry flat and avoid tumble drying."
+  "sku": "VLM-KNT-CRM-001",
+  "color_label": "Cream",
+  "category": "Knitwear",
+  "description": "A cream cable-knit sweater with a quarter-zip stand collar, a refined zip detail, and a small embroidered motif on the chest. The soft, textured knit offers comfortable warmth in a clean, regular fit with ribbed cuffs and hem. Wear it over a tee for cool evenings, relaxed gatherings, or understated daytime layering.",
+  "fabric": "Soft cable-knit texture with a warm, smooth finish, ribbed cuffs and hem, and a structured quarter-zip collar.",
+  "care": "Hand wash cold or dry clean; dry flat and avoid tumble drying."
+ },
+ {
+  "id": 27,
+  "name": "Premium Cable-Knit Quarter-Zip Sweater — Navy",
+  "price": 899,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 13,
+   "M": 35,
+   "XL": 11
   },
-  {
-    "id": 27,
-    "name": "Premium Cable-Knit Quarter-Zip Sweater — Navy",
-    "price": 899,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 13,
-      "M": 35,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-NVY-003",
-    "color_label": "Navy",
-    "category": "Knitwear",
-    "description": "A refined cable-knit sweater in deep navy, with a stand collar and a smooth quarter zip finished with a tan leather pull. The textured cable pattern, ribbed cuffs and hem, and small embroidered chest detail give it a warm, structured feel with a clean, regular fit. Layer it over a tee or shirt for cool evenings, smart-casual days, and quiet winter outings.",
-    "fabric": "Mid-weight cable knit with a soft, textured hand feel and a smooth, structured finish. Ribbed trims at the cuffs and hem hold their shape.",
-    "care": "Gentle cold wash, dry flat, and do not tumble dry."
+  "sku": "VLM-KNT-NVY-003",
+  "color_label": "Navy",
+  "category": "Knitwear",
+  "description": "A refined cable-knit sweater in deep navy, with a stand collar and a smooth quarter zip finished with a tan leather pull. The textured cable pattern, ribbed cuffs and hem, and small embroidered chest detail give it a warm, structured feel with a clean, regular fit. Layer it over a tee or shirt for cool evenings, smart-casual days, and quiet winter outings.",
+  "fabric": "Mid-weight cable knit with a soft, textured hand feel and a smooth, structured finish. Ribbed trims at the cuffs and hem hold their shape.",
+  "care": "Gentle cold wash, dry flat, and do not tumble dry."
+ },
+ {
+  "id": 28,
+  "name": "Premium Baggy Joggers — Black",
+  "price": 990,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 10,
+   "M": 10,
+   "XL": 11
   },
-  {
-    "id": 28,
-    "name": "Premium Baggy Joggers — Black",
-    "price": 990,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 10,
-      "M": 10,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-BLK-004",
-    "color_label": "Black",
-    "category": "Pants",
-    "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
-    "fabric": "Fine ribbed knit with a smooth, even texture and a soft, breathable feel. Lightweight with gentle stretch and a clean, structured drape.",
-    "care": "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade."
+  "sku": "VLM-KNT-BLK-004",
+  "color_label": "Black",
+  "category": "Pants",
+  "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
+  "fabric": "Fine ribbed knit with a smooth, even texture and a soft, breathable feel. Lightweight with gentle stretch and a clean, structured drape.",
+  "care": "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade."
+ },
+ {
+  "id": 29,
+  "name": "Premium Baggy Joggers — White",
+  "price": 990,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 12,
+   "M": 13,
+   "XL": 10
   },
-  {
-    "id": 29,
-    "name": "Premium Baggy Joggers — White",
-    "price": 990,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 12,
-      "M": 13,
-      "XL": 10
-    },
-    "sku": "VLM-KNT-WHT-001",
-    "color_label": "White",
-    "category": "Pants",
-    "description": "A relaxed baggy jogger in soft white, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
-    "fabric": "Soft, fine-ribbed knit with a smooth, breathable feel and a light, comfortable weight.",
-    "care": "Machine wash cold with like colours and dry in the shade."
+  "sku": "VLM-KNT-WHT-001",
+  "color_label": "White",
+  "category": "Pants",
+  "description": "A relaxed baggy jogger in soft white, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
+  "fabric": "Soft, fine-ribbed knit with a smooth, breathable feel and a light, comfortable weight.",
+  "care": "Machine wash cold with like colours and dry in the shade."
+ },
+ {
+  "id": 30,
+  "name": "Premium Baggy Joggers — Black",
+  "price": 990,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 11,
+   "M": 10,
+   "XL": 11
   },
-  {
-    "id": 30,
-    "name": "Premium Baggy Joggers — Black",
-    "price": 990,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 11,
-      "M": 10,
-      "XL": 11
-    },
-    "sku": "VLM-KNT-BLK-005",
-    "color_label": "Black",
-    "category": "Pants",
-    "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
-    "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy feel, with a clean, structured drape.",
-    "care": "Machine wash cold with like colours, do not bleach, and dry in shade."
+  "sku": "VLM-KNT-BLK-005",
+  "color_label": "Black",
+  "category": "Pants",
+  "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
+  "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy feel, with a clean, structured drape.",
+  "care": "Machine wash cold with like colours, do not bleach, and dry in shade."
+ },
+ {
+  "id": 31,
+  "name": "Premium Baggy Joggers — Black",
+  "price": 990,
+  "compare_price": 1199,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 11,
+   "M": 12,
+   "XL": 8
   },
-  {
-    "id": 31,
-    "name": "Premium Baggy Joggers — Black",
-    "price": 990,
-    "compare_price": 1199,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 11,
-      "M": 12,
-      "XL": 8
-    },
-    "sku": "VLM-KNT-BLK-006",
-    "color_label": "Black",
-    "category": "Pants",
-    "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
-    "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy hand feel. Lightweight and breathable, with a clean, close-knit structure that holds its shape.",
-    "care": "Machine wash cold with like colours and dry in the shade."
+  "sku": "VLM-KNT-BLK-006",
+  "color_label": "Black",
+  "category": "Pants",
+  "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
+  "fabric": "Fine ribbed knit with a smooth, matte finish and a soft, stretchy hand feel. Lightweight and breathable, with a clean, close-knit structure that holds its shape.",
+  "care": "Machine wash cold with like colours and dry in the shade."
+ },
+ {
+  "id": 32,
+  "name": "Premium Baggy Joggers — Black",
+  "price": 990,
+  "compare_price": 1990,
+  "sizes": "M, L, XL",
+  "size_stock": {
+   "L": 11,
+   "M": 10,
+   "XL": 9
   },
-  {
-    "id": 32,
-    "name": "Premium Baggy Joggers — Black",
-    "price": 990,
-    "compare_price": 1990,
-    "sizes": "M, L, XL",
-    "size_stock": {
-      "L": 11,
-      "M": 10,
-      "XL": 9
-    },
-    "sku": "VLM-KNT-BLK-007",
-    "color_label": "Black",
-    "category": "Pants",
-    "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
-    "fabric": "Fine ribbed knit with a smooth, soft finish and a light, breathable feel, with gentle stretch that holds its shape.",
-    "care": "Machine wash cold on a gentle cycle and dry in shade."
+  "sku": "VLM-KNT-BLK-007",
+  "color_label": "Black",
+  "category": "Pants",
+  "description": "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
+  "fabric": "Fine ribbed knit with a smooth, soft finish and a light, breathable feel, with gentle stretch that holds its shape.",
+  "care": "Machine wash cold on a gentle cycle and dry in shade."
+ },
+ {
+  "id": 33,
+  "name": "Premium Graphic Wide-Leg Track Pants — Black",
+  "price": 990,
+  "compare_price": 1199,
+  "sizes": "30, 32, 34, 36",
+  "size_stock": {
+   "30": 9,
+   "32": 8,
+   "34": 7,
+   "36": 11
   },
-  {
-    "id": 33,
-    "name": "Premium Graphic Wide-Leg Track Pants — Black",
-    "price": 990,
-    "compare_price": 1199,
-    "sizes": "30, 32, 34, 36",
-    "size_stock": {
-      "30": 9,
-      "32": 8,
-      "34": 7,
-      "36": 11
-    },
-    "sku": "VLM-PNT-BLK-001",
-    "color_label": "Black",
-    "category": "Pants",
-    "description": "A relaxed wide-leg track pant in deep black, finished with white side stripes and a bold white graphic print down the legs. The elasticated drawstring waist and loose, straight fit offer easy comfort and effortless movement. Made for relaxed days, casual outings, and understated street styling with a simple top and clean trainers.",
-    "fabric": "Soft, smooth sweat fabric with a matte finish and a comfortable medium weight that drapes cleanly in a wide-leg silhouette.",
-    "care": "Machine wash cold with similar colours, do not bleach, and line dry in shade."
-  }
+  "sku": "VLM-PNT-BLK-001",
+  "color_label": "Black",
+  "category": "Pants",
+  "description": "A relaxed wide-leg track pant in deep black, finished with white side stripes and a bold white graphic print down the legs. The elasticated drawstring waist and loose, straight fit offer easy comfort and effortless movement. Made for relaxed days, casual outings, and understated street styling with a simple top and clean trainers.",
+  "fabric": "Soft, smooth sweat fabric with a matte finish and a comfortable medium weight that drapes cleanly in a wide-leg silhouette.",
+  "care": "Machine wash cold with similar colours, do not bleach, and line dry in shade."
+ }
 ]
