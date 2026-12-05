@@ -620,6 +620,36 @@
    "XL": 12
   },
   "sizes": "M, L, XL",
-  "sku": "VLM-KNT-TAU-001"
+  "sku": "VLM-KNT-TAU-001",
+  "size_chart": {
+   "columns": [
+    "Chest (inch)",
+    "Length (inch)"
+   ],
+   "image_url": null,
+   "rows": [
+    {
+     "size": "M",
+     "values": [
+      "42",
+      "26"
+     ]
+    },
+    {
+     "size": "L",
+     "values": [
+      "44",
+      "27"
+     ]
+    },
+    {
+     "size": "XL",
+     "values": [
+      "46",
+      "28"
+     ]
+    }
+   ]
+  }
  }
 ]
