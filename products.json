@@ -704,5 +704,57 @@
   },
   "sizes": "M, L, XL",
   "sku": "VLM-KNT-OLB-001"
+ },
+ {
+  "care": "Machine wash cold on a gentle cycle, dry flat, and do not bleach.",
+  "category": "Knitwear",
+  "color_label": "Burgundy",
+  "compare_price": null,
+  "description": "A long-sleeve knit polo in deep burgundy, with a classic polo collar and a short front zip. The fine, textured knit feels soft and smooth in a regular fit, with ribbed cuffs and hem for a clean, refined finish. Made for cool evenings and smart everyday layering.",
+  "fabric": "Fine-knit with a smooth, subtly textured surface and a soft, mid-weight feel. Finished with ribbed cuffs and hem for a clean, structured finish.",
+  "id": 36,
+  "images": [
+   "https://res.cloudinary.com/apvm3n8r/image/upload/v1796650118/hg1tg6yoiqntsvd9dzoj.jpg",
+   "https://res.cloudinary.com/apvm3n8r/image/upload/v1796650119/e14lqbr37flyjzry35w8.jpg"
+  ],
+  "name": "Premium Zip-Neck Knit Polo — Burgundy",
+  "price": 890,
+  "size_chart": {
+   "columns": [
+    "Chest (inch)",
+    "Length (inch)"
+   ],
+   "image_url": null,
+   "rows": [
+    {
+     "size": "M",
+     "values": [
+      "42",
+      "26"
+     ]
+    },
+    {
+     "size": "L",
+     "values": [
+      "44",
+      "27"
+     ]
+    },
+    {
+     "size": "XL",
+     "values": [
+      "46",
+      "28"
+     ]
+    }
+   ]
+  },
+  "size_stock": {
+   "L": 77,
+   "M": 57,
+   "XL": 78
+  },
+  "sizes": "M, L, XL",
+  "sku": "VLM-KNT-BUR-004"
  }
 ]
