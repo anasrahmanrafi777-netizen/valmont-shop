@@ -748,8 +748,12 @@
   "name": "Premium Collared Button-Up Overshirt — Black(original Zara 100%)",
   "price": 1850,
   "size_chart": null,
-  "size_stock": {},
-  "sizes": "XX",
+  "size_stock": {
+   "XL": 67,
+   "XXL": 67,
+   "XXXL": 45
+  },
+  "sizes": "XL,XXL,XXXL",
   "sku": "VLM-KNT-BLK-008"
  }
 ]
