@@ -44,7 +44,7 @@
   "sku": "VLM-KNT-CRM-002"
  },
  {
-  "care": "Hand wash cold or dry clean; dry flat and do not tumble dry.",
+  "care": "Hand wash cold or dry clean. Do not bleach. Dry flat in shade.",
   "category": "Knitwear",
   "color_label": "Charcoal Grey",
   "compare_price": 990,
@@ -344,7 +344,7 @@
   "name": "Premium Ribbed Knit Crew Sweater — Warm Beige",
   "price": 890,
   "size_stock": {
-   "L": 15,
+   "L": 14,
    "M": 15,
    "XL": 12
   },
@@ -700,7 +700,7 @@
   "size_stock": {
    "L": 77,
    "M": 57,
-   "XL": 78
+   "XL": 77
   },
   "sizes": "M, L, XL",
   "sku": "VLM-KNT-OLB-001"
