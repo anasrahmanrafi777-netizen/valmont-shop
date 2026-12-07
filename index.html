@@ -516,28 +516,8 @@
       .search-results .pr { font-size: 14px; font-weight: 500; }
       .search-results .none { padding: 0.75rem 1rem; font-size: 14px; color: var(--dim); margin: 0; }
 
-      /* ---------- AI helpers (Ask VALMONT, size, look, photo) ---------- */
-      img.enhanced { filter: brightness(1.07) contrast(1.12) saturate(1.06); }
-
-      /* ---------- Auto HD + Focus (every product photo) ----------
-         Photos added in the dashboard are shown here auto-enhanced:
-         the canvas pipeline (below) re-frames each photo onto the
-         product in HD, and this CSS layer keeps every displayed copy
-         crisp — stronger contrast, colour and edge clarity, plus
-         optimised-contrast rendering when a large photo is shown
-         small. HD is ON by default; the product-page toggle compares
-         against the original. */
-      .p-card .frame img, .p-thumbs img, .mini-card .mframe img,
-      .cart-item img, .search-results img, .quick-panel .q-head img,
-      .msg-prod img, .ps-preview img {
-        filter: brightness(1.04) contrast(1.12) saturate(1.07);
-        image-rendering: -webkit-optimize-contrast;
-      }
-      .p-main-img {
-        filter: brightness(1.05) contrast(1.14) saturate(1.08);
-        image-rendering: -webkit-optimize-contrast;
-        cursor: zoom-in;
-      }
+      /* Product photos are shown exactly as uploaded — no auto-enhance filter. */
+      .p-main-img { cursor: zoom-in; }
 
       /* ---------- HD focus viewer (full-screen zoom) ---------- */
       .hd-veil { position: fixed; inset: 0; z-index: 95; background: rgba(12,12,10,0.94); display: none; flex-direction: column; }
@@ -547,7 +527,7 @@
       .hd-top .hd-name { font-size: 12.5px; color: rgba(255,255,255,0.75); margin: 0.15rem 0 0; text-transform: none; letter-spacing: 0; font-weight: 500; }
       .hd-close { color: #fff; font-size: 20px; min-width: 2.75rem; min-height: 2.75rem; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px; flex: none; }
       .hd-stage { flex: 1; overflow: hidden; position: relative; touch-action: none; display: flex; align-items: center; justify-content: center; }
-      .hd-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; filter: brightness(1.05) contrast(1.14) saturate(1.08); image-rendering: -webkit-optimize-contrast; will-change: transform; user-select: none; -webkit-user-drag: none; }
+      .hd-stage img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; will-change: transform; user-select: none; -webkit-user-drag: none; }
       .hd-stage.zoomed img { cursor: grab; }
       .hd-stage.dragging img { cursor: grabbing; }
       .hd-bar { display: flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.85rem 1rem calc(0.85rem + env(safe-area-inset-bottom)); flex: none; flex-wrap: wrap; }
@@ -2190,14 +2170,6 @@
             var images = cleanLiveImages(item.images);
             if (images) {
               p.images = images;
-              /* Register the merged photo sources with the Auto HD
-                 pipeline (its registry is built later in this script
-                 from the baked-in photos, and the fetch can only
-                 resolve after that run) so Cloudinary photos receive
-                 the same Auto HD + focus processing as local ones,
-                 everywhere they appear — cards, product page, cart
-                 and the HD focus view all read p.images. */
-              images.forEach(function (s) { PRODUCT_SRC[s] = true; });
             }
           });
         }
@@ -3272,15 +3244,11 @@
         };
         function isPants(p) { return /^\d+$/.test(p.sizes[0]); }
 
-        /* ---------- Auto HD (on by default) + HD Focus View ----------
-           HD clarity is automatic: the canvas pipeline below re-frames
-           and enhances every product photo in HD, and the CSS HD layer
-           is on from the start. This toggle only lets a shopper compare
-           against the untouched original colours of the main photo. */
-        /* Full-screen HD focus viewer: shows the displayed (auto-HD,
-           auto-focused) photo large, with button / wheel / double-tap
-           zoom up to 3x and drag-to-pan, so fabric, knit and stitching
-           can be inspected up close. "Focus" re-centres the product. */
+        /* ---------- Photo zoom view ----------
+           Full-screen viewer: shows the original photo, exactly as
+           uploaded, large — with button / wheel / double-tap zoom up
+           to 3x and drag-to-pan, so fabric, knit and stitching can be
+           inspected up close. "Focus" re-centres the product. */
         var hdVeil = document.getElementById("hdVeil");
         var hdStage = document.getElementById("hdStage");
         var hdImg = document.getElementById("hdImg");
@@ -3612,278 +3580,6 @@
         document.getElementById("chatChips").querySelectorAll("button").forEach(function (b) {
           b.addEventListener("click", function () { askChat(b.getAttribute("data-q")); });
         });
-
-        /* ================= AUTO-FIT + AUTO-HD PRODUCT PHOTOS =================
-           Display-side smart fit + HD clarity for every product photo
-           in the store — including every photo the owner adds later
-           from the dashboard: whatever photo arrives here is shown
-           auto-focused on the product and auto-enhanced in HD.
-           Each photo is analysed on the shopper's device: the subject
-           (model + garment) is detected against the photo's own backdrop,
-           then the REAL photo is re-framed onto the clean 4/5 product
-           frame — the full product always stays visible with a small,
-           even margin, and any extra frame space is filled by extending
-           the photo's own background tone so it blends with the store's
-           greige frames. Nothing is redrawn or regenerated, the original
-           photo files are never altered, and if detection is unsure the
-           photo is left exactly as it was (plain full-photo display). */
-        var FIT_ASPECT = 4 / 5;
-        var fitCache = {};
-        var fitPending = {};
-        var PRODUCT_SRC = {};
-        PRODUCTS.forEach(function (p) {
-          p.images.forEach(function (s) {
-            PRODUCT_SRC[s] = true;
-            /* Demo fallback variant (see the <head> photo fallback):
-               the same photo retried under the "assets/" prefix still
-               gets the Auto HD treatment. */
-            if (s.indexOf("images/") === 0) PRODUCT_SRC["assets/" + s] = true;
-          });
-        });
-
-        /* Detect the subject box of a loaded photo. The backdrop colour
-           is estimated per column (top strip lerped to bottom strip), so
-           studio vignettes and backdrop gradients are not mistaken for
-           the subject; a column only counts toward the subject's width
-           when it holds subject pixels in at least two of the three
-           horizontal bands, which keeps corner watermarks out. Returns
-           the box in natural pixels plus the backdrop colours (top /
-           bottom), or null when unsure. */
-        function fitDetect(img) {
-          var W = img.naturalWidth, H = img.naturalHeight;
-          if (!W || !H) return null;
-          var aw = 120, ah = Math.max(2, Math.round(aw * H / W));
-          var c = document.createElement("canvas");
-          c.width = aw; c.height = ah;
-          var ctx = c.getContext("2d");
-          ctx.drawImage(img, 0, 0, aw, ah);
-          var d = ctx.getImageData(0, 0, aw, ah).data;
-          var strip = Math.max(2, Math.round(ah * 0.03));
-          var bgT = [], bgB = [], x, y, i, r, g, b;
-          for (x = 0; x < aw; x++) {
-            r = 0; g = 0; b = 0;
-            for (y = 0; y < strip; y++) { i = (y * aw + x) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-            bgT.push([r / strip, g / strip, b / strip]);
-            r = 0; g = 0; b = 0;
-            for (y = ah - strip; y < ah; y++) { i = (y * aw + x) * 4; r += d[i]; g += d[i + 1]; b += d[i + 2]; }
-            bgB.push([r / strip, g / strip, b / strip]);
-          }
-          var colCount = new Uint16Array(aw), rowCount = new Uint16Array(ah);
-          var colBand = new Uint8Array(aw);
-          var t, br, bgc, bb, dist, band;
-          for (y = 0; y < ah; y++) {
-            t = ah > 1 ? y / (ah - 1) : 0;
-            band = y < ah / 3 ? 1 : (y < (2 * ah) / 3 ? 2 : 4);
-            for (x = 0; x < aw; x++) {
-              br = bgT[x][0] + (bgB[x][0] - bgT[x][0]) * t;
-              bgc = bgT[x][1] + (bgB[x][1] - bgT[x][1]) * t;
-              bb = bgT[x][2] + (bgB[x][2] - bgT[x][2]) * t;
-              i = (y * aw + x) * 4;
-              dist = Math.abs(d[i] - br) + Math.abs(d[i + 1] - bgc) + Math.abs(d[i + 2] - bb);
-              if (dist > 66) { colCount[x]++; rowCount[y]++; colBand[x] |= band; }
-            }
-          }
-          function bands(v) { return (v & 1 ? 1 : 0) + (v & 2 ? 1 : 0) + (v & 4 ? 1 : 0); }
-          var colMin = Math.max(2, Math.round(ah * 0.04));
-          var rowMin = Math.max(2, Math.round(aw * 0.04));
-          var x0 = -1, x1 = -1, y0 = -1, y1 = -1;
-          for (x = 0; x < aw; x++) {
-            if (colCount[x] >= colMin && bands(colBand[x]) >= 2) { if (x0 < 0) x0 = x; x1 = x; }
-          }
-          for (y = 0; y < ah; y++) if (rowCount[y] >= rowMin) { if (y0 < 0) y0 = y; y1 = y; }
-          if (x0 < 0 || y0 < 0) return null;
-          var sx = W / aw, sy = H / ah;
-          var topAvg = [0, 0, 0], botAvg = [0, 0, 0];
-          for (x = 0; x < aw; x++) {
-            topAvg[0] += bgT[x][0] / aw; topAvg[1] += bgT[x][1] / aw; topAvg[2] += bgT[x][2] / aw;
-            botAvg[0] += bgB[x][0] / aw; botAvg[1] += bgB[x][1] / aw; botAvg[2] += bgB[x][2] / aw;
-          }
-          return {
-            x0: x0 * sx, y0: y0 * sy, x1: (x1 + 1) * sx, y1: (y1 + 1) * sy,
-            bgTop: topAvg, bgBot: botAvg
-          };
-        }
-
-        /* Real sharpening pass (unsharp convolution): each pixel is
-           pushed away from the average of its four neighbours, which
-           genuinely increases edge clarity — knit texture, stitching
-           and prints read crisper. Blended at 45% so skin and fabric
-           never look harsh or artificial. Runs once per photo, on the
-           final HD canvas only; any failure leaves the photo as-is. */
-        function hdSharpen(octx, w, h) {
-          try {
-            var imgData = octx.getImageData(0, 0, w, h);
-            var d = imgData.data;
-            var src = new Uint8ClampedArray(d);
-            var amount = 0.45, i, k, sharp;
-            var row = w * 4;
-            for (var y = 1; y < h - 1; y++) {
-              var base = y * row;
-              for (var x = 1; x < w - 1; x++) {
-                i = base + x * 4;
-                for (k = 0; k < 3; k++) {
-                  sharp = src[i + k] * 5 - src[i - 4 + k] - src[i + 4 + k] - src[i - row + k] - src[i + row + k];
-                  d[i + k] = src[i + k] + (sharp - src[i + k]) * amount;
-                }
-              }
-            }
-            octx.putImageData(imgData, 0, 0);
-          } catch (e) {}
-        }
-
-        /* HD enhance-only pass: the framing is already clean, so keep
-           the photo exactly as composed — just re-render it at HD size
-           (up to 1600px wide) with clarity baked in: a little more
-           brightness, contrast and colour, drawn with high-quality
-           smoothing, then the real sharpening pass above. The original
-           file is never altered. */
-        function fitEnhance(img) {
-          var W = img.naturalWidth, H = img.naturalHeight;
-          if (!W || !H) return null;
-          var outW = Math.min(W, 1600);
-          var outH = Math.round(outW * H / W);
-          var out = document.createElement("canvas");
-          out.width = outW; out.height = outH;
-          var octx = out.getContext("2d");
-          octx.imageSmoothingEnabled = true;
-          octx.imageSmoothingQuality = "high";
-          try { octx.filter = "brightness(1.05) contrast(1.12) saturate(1.07)"; } catch (e) {}
-          octx.drawImage(img, 0, 0, outW, outH);
-          try { octx.filter = "none"; } catch (e) {}
-          hdSharpen(octx, outW, outH);
-          return out.toDataURL("image/jpeg", 0.92);
-        }
-
-        /* Re-frame the real photo: smallest 4/5 window that holds the
-           whole subject plus a small margin, centred on the subject.
-           Frame space outside the photo is filled with the photo's own
-           backdrop gradient plus a soft stretch of its edge pixels. */
-        function fitBuild(img) {
-          var det = fitDetect(img);
-          if (!det) return null;
-          var W = img.naturalWidth, H = img.naturalHeight;
-          var bw = det.x1 - det.x0, bh = det.y1 - det.y0;
-          if (bw * bh < W * H * 0.05) return null; /* too unsure — leave as-is */
-          var mx = bw * 0.07, my = bh * 0.07;
-          var bx0 = Math.max(0, det.x0 - mx), by0 = Math.max(0, det.y0 - my);
-          var bx1 = Math.min(W, det.x1 + mx), by1 = Math.min(H, det.y1 + my);
-          bw = bx1 - bx0; bh = by1 - by0;
-          /* Already a clean full-frame shot — framing needs no fix,
-             but the photo still gets the HD enhance pass so it shows
-             as clear as the re-framed ones. */
-          if (bw >= W * 0.94 && bh >= H * 0.94 && Math.abs(W / H - FIT_ASPECT) < 0.02) {
-            try { return fitEnhance(img); } catch (e) { return null; }
-          }
-          var ww = Math.max(bw, bh * FIT_ASPECT);
-          var wh = ww / FIT_ASPECT;
-          if (wh < bh) { wh = bh; ww = wh * FIT_ASPECT; }
-          var wx = (bx0 + bx1) / 2 - ww / 2;
-          var wy = (by0 + by1) / 2 - wh / 2;
-          var outW = Math.round(Math.min(1600, Math.max(320, ww)));
-          var outH = Math.round(outW / FIT_ASPECT);
-          var s = outW / ww;
-          var out = document.createElement("canvas");
-          out.width = outW; out.height = outH;
-          var octx = out.getContext("2d");
-          octx.imageSmoothingEnabled = true;
-          octx.imageSmoothingQuality = "high";
-          var grad = octx.createLinearGradient(0, 0, 0, outH);
-          grad.addColorStop(0, "rgb(" + Math.round(det.bgTop[0]) + "," + Math.round(det.bgTop[1]) + "," + Math.round(det.bgTop[2]) + ")");
-          grad.addColorStop(1, "rgb(" + Math.round(det.bgBot[0]) + "," + Math.round(det.bgBot[1]) + "," + Math.round(det.bgBot[2]) + ")");
-          octx.fillStyle = grad;
-          octx.fillRect(0, 0, outW, outH);
-          /* Bake the HD clarity into the re-framed photo itself —
-             brighter, stronger contrast, richer colour — so the
-             product reads crisp and clear at any display size. */
-          try { octx.filter = "brightness(1.05) contrast(1.12) saturate(1.07)"; } catch (e) {}
-          var ix0 = Math.max(wx, 0), iy0 = Math.max(wy, 0);
-          var ix1 = Math.min(wx + ww, W), iy1 = Math.min(wy + wh, H);
-          var iw = ix1 - ix0, ih = iy1 - iy0;
-          if (iw <= 0 || ih <= 0) return null;
-          var dx = (ix0 - wx) * s, dy = (iy0 - wy) * s, dw = iw * s, dh = ih * s;
-          /* Fill any padded space by softly stretching the photo's own
-             edge strip into it — the backdrop gradient continues
-             naturally, and no photo content is ever mirrored. */
-          if (ix0 > wx) {
-            var swL = Math.min(iw, Math.max(12, Math.round((ix0 - wx) * 0.6)));
-            octx.drawImage(img, ix0, iy0, swL, ih, 0, dy, dx, dh);
-          }
-          if (ix1 < wx + ww) {
-            var swR = Math.min(iw, Math.max(12, Math.round((wx + ww - ix1) * 0.6)));
-            octx.drawImage(img, ix1 - swR, iy0, swR, ih, dx + dw, dy, outW - dx - dw, dh);
-          }
-          if (iy0 > wy) {
-            var shT = Math.min(ih, Math.max(12, Math.round((iy0 - wy) * 0.6)));
-            octx.drawImage(img, ix0, iy0, iw, shT, dx, 0, dw, dy);
-          }
-          if (iy1 < wy + wh) {
-            var shB = Math.min(ih, Math.max(12, Math.round((wy + wh - iy1) * 0.6)));
-            octx.drawImage(img, ix0, iy1 - shB, iw, shB, dx, dy + dh, dw, outH - dy - dh);
-          }
-          octx.drawImage(img, ix0, iy0, iw, ih, dx, dy, dw, dh);
-          try { octx.filter = "none"; } catch (e) {}
-          hdSharpen(octx, outW, outH);
-          return out.toDataURL("image/jpeg", 0.92);
-        }
-
-        function fitReframe(src, done) {
-          if (fitCache.hasOwnProperty(src)) { done(fitCache[src]); return; }
-          if (fitPending[src]) { fitPending[src].push(done); return; }
-          fitPending[src] = [done];
-          function finish(url) {
-            fitCache[src] = url;
-            var cbs = fitPending[src] || [];
-            delete fitPending[src];
-            cbs.forEach(function (cb) { cb(url); });
-          }
-          var img = new Image();
-          /* Remote photos (Cloudinary) load with CORS so the canvas
-             pipeline can read their pixels for the Auto HD pass —
-             Cloudinary serves Access-Control-Allow-Origin: *. If a
-             host ever refuses, this load simply fails and the photo
-             stays on the page untouched, exactly as before. Local
-             photos are same-origin and need no attribute. */
-          if (/^https?:\/\//i.test(src)) img.crossOrigin = "anonymous";
-          img.onload = function () {
-            var url = null;
-            try { url = fitBuild(img); } catch (e) { url = null; }
-            finish(url);
-          };
-          img.onerror = function () { finish(null); };
-          img.src = src;
-        }
-
-        function fitImageEl(el) {
-          if (!el || el.tagName !== "IMG") return;
-          var s = el.getAttribute("src");
-          if (!s || !PRODUCT_SRC[s]) return;
-          fitReframe(s, function (url) {
-            if (url && el.getAttribute("src") === s) el.src = url;
-          });
-        }
-        function fitScan(root) {
-          if (!root || !root.querySelectorAll) return;
-          var imgs = root.querySelectorAll("img");
-          for (var i = 0; i < imgs.length; i++) fitImageEl(imgs[i]);
-        }
-        fitScan(document);
-        if (window.MutationObserver) {
-          var fitObs = new MutationObserver(function (muts) {
-            muts.forEach(function (m) {
-              if (m.type === "attributes") fitImageEl(m.target);
-              if (m.addedNodes) {
-                m.addedNodes.forEach(function (n) {
-                  if (n.nodeType !== 1) return;
-                  if (n.tagName === "IMG") fitImageEl(n); else fitScan(n);
-                });
-              }
-            });
-          });
-          fitObs.observe(document.body, {
-            childList: true, subtree: true,
-            attributes: true, attributeFilter: ["src"]
-          });
-        }
 
         /* ---------- Cart page, quick-add & cart buttons ---------- */
         var ccName = document.getElementById("ccName");
