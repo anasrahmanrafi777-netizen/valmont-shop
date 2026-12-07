@@ -611,7 +611,9 @@
   "description": "A refined crew-neck sweater in soft taupe, knitted with a subtle textured pattern for quiet depth. It sits in a clean, regular fit with ribbed trims at the neck, cuffs and hem. Warm yet comfortable, it layers easily over a shirt or wears alone with tailored trousers for cool evenings and considered daytime looks.",
   "fabric": "Soft, mid-weight knit with a fine textured cable-inspired pattern and a smooth, matte finish. Ribbed crew neckline, cuffs and hem hold their shape for a clean, refined look.",
   "id": 34,
-  "images": [],
+  "images": [
+   "https://res.cloudinary.com/apvm3n8r/image/upload/v1796649215/alme3ewe2hporhe1bn7f.jpg"
+  ],
   "name": "Premium Cable-Knit Crew Sweater — Taupe",
   "price": 990,
   "size_chart": {
