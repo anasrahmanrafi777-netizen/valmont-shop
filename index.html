@@ -7,6 +7,20 @@
     <meta name="description" content="VALMONT — Born for Quiet Luxury. Premium menswear, cash on delivery all over Bangladesh." />
     <link rel="icon" href="data:," />
     <title>VALMONT — Born for Quiet Luxury</title>
+    <script>
+      /* Product photos live at "images/<id>-<n>.jpg" on the live site.
+         This demo build bundles the same files under its "assets/"
+         prefix, so if an "images/…" photo cannot load here, retry it
+         from there. On the live site the first path loads and this
+         never fires. Registered in <head> so it is active before any
+         product <img> in the body starts loading. */
+      window.addEventListener("error", function (e) {
+        var el = e.target;
+        if (!el || el.tagName !== "IMG") return;
+        var s = el.getAttribute("src") || "";
+        if (s.indexOf("images/") === 0) el.src = "assets/" + s;
+      }, true);
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -813,7 +827,7 @@
           <div class="p-layout">
             <div>
               <div class="poster-3d glass-sheen" id="pPhotoWrap" style="position:relative;background:var(--surface);">
-                <img class="p-main-img" id="pMainImg" src="assets/images/2-1.jpg" alt="Premium Cable-Knit Crew Sweater — Offwhite — photo 1 of 2" title="Tap to open the HD focus view" />
+                <img class="p-main-img" id="pMainImg" src="images/2-1.jpg" alt="Premium Cable-Knit Crew Sweater — Offwhite — photo 1 of 2" title="Tap to open the HD focus view" />
                 <span class="badge glass-dark" id="pBadge" style="position:absolute;left:0.75rem;top:0.75rem;padding:0.25rem 0.625rem;font-size:12px;font-weight:700;color:#fff;" hidden>Save 0%</span><span class="badge glass-dark" id="pStockBadge" style="position:absolute;right:0.75rem;top:0.75rem;padding:0.25rem 0.625rem;font-size:12px;font-weight:700;color:#fff;background:#991b1b;">Out of stock</span>
                 <span class="hd-badge glass-dark" aria-hidden="true">AUTO HD</span>
                 <button type="button" class="hd-zoom-hint glass-dark" id="hdZoomHint">Tap photo — HD focus view</button>
@@ -821,8 +835,8 @@
               </div>
               <p class="hd-note"><b>Auto HD + focus is on:</b> every product photo is automatically sharpened, colour-corrected and re-framed onto the product in HD (up to 1600px wide) on your device. Tap the photo to open the HD focus view and zoom into the fabric and stitching.</p>
               <div class="p-thumbs" role="group" aria-label="Product photos" id="pThumbs">
-                <button type="button" class="sel" data-photo="0" aria-label="Show photo 1 of Premium Cable-Knit Crew Sweater — Offwhite"><img src="assets/images/2-1.jpg" alt="" /></button>
-                <button type="button" data-photo="1" aria-label="Show photo 2 of Premium Cable-Knit Crew Sweater — Offwhite"><img src="assets/images/2-2.jpg" alt="" /></button>
+                <button type="button" class="sel" data-photo="0" aria-label="Show photo 1 of Premium Cable-Knit Crew Sweater — Offwhite"><img src="images/2-1.jpg" alt="" /></button>
+                <button type="button" data-photo="1" aria-label="Show photo 2 of Premium Cable-Knit Crew Sweater — Offwhite"><img src="images/2-2.jpg" alt="" /></button>
               </div>
             </div>
             <div>
@@ -1168,7 +1182,7 @@
     <div class="quick-veil" id="quickVeil">
       <div class="quick-panel glass" role="dialog" aria-modal="true" aria-label="Add to cart">
         <div class="q-head">
-          <img id="quickImg" src="assets/images/2-1.jpg" alt="" />
+          <img id="quickImg" src="images/2-1.jpg" alt="" />
           <div style="flex:1;min-width:0;">
             <p class="q-name" id="quickName"></p>
             <p class="q-price" id="quickPrice"></p>
@@ -1215,7 +1229,7 @@
         <button type="button" class="hd-close" id="hdClose" aria-label="Close HD focus view">✕</button>
       </div>
       <div class="hd-stage" id="hdStage">
-        <img id="hdImg" src="assets/images/2-1.jpg" alt="" draggable="false" />
+        <img id="hdImg" src="images/2-1.jpg" alt="" draggable="false" />
       </div>
       <div class="hd-bar">
         <button type="button" id="hdZoomOut" aria-label="Zoom out">−</button>
@@ -1244,10 +1258,9 @@
            product photos: an images entry may be a full photo URL
            (https://… — e.g. a Cloudinary upload from the dashboard),
            used exactly as given, or a local path in the dashboard repo
-           layout ("images/<id>-1.jpg"), re-based onto this page's
-           "assets/" prefix and used only when that exact file is
-           baked into this build — so the photos below can never be
-           replaced by a file this page does not have.
+           layout ("images/<id>-1.jpg"), used as-is and only when that
+           exact file is baked into this build — so the photos below
+           can never be replaced by a file this page does not have.
            On success the matching baked-in products below are overridden
            with the dashboard text (see mergeLiveCatalog) and the page
            renders with those values. On ANY failure — file missing (e.g.
@@ -1290,7 +1303,7 @@
             desc: "A classic crew-neck sweater in a timeless cable knit, made for quiet, considered dressing. It feels soft and warm against the skin, with a relaxed yet refined fit that layers easily over a shirt. Wear it for cool evenings, weekend gatherings, and understated days at work.",
             fabric: "Soft, substantial cable knit with a smooth, refined finish and a warm, comfortable weight that holds its shape.",
             care: "Hand wash cold with mild detergent, dry flat, and do not tumble dry.",
-            images: ["assets/images/2-1.jpg", "assets/images/2-2.jpg"]
+            images: ["images/2-1.jpg", "images/2-2.jpg"]
           },
           {
             id: "contrast-trim-cream",
@@ -1305,7 +1318,7 @@
             desc: "A relaxed crew-neck sweater in soft cream, finished with subtle brown trim at the neck, cuffs and hem. The smooth knit feels warm and comfortable, with a dropped shoulder and an easy, relaxed fit. Made for quiet days, layered looks and cool evenings.",
             fabric: "A smooth, soft knit with a clean, even texture and a comfortable mid-weight feel. Ribbed crew neck, cuffs and hem add structure and a neat, refined finish.",
             care: "Hand wash cold or dry clean. Do not bleach. Dry flat in shade.",
-            images: ["assets/images/6-1.jpg", "assets/images/6-2.jpg"]
+            images: ["images/6-1.jpg", "images/6-2.jpg"]
           },
           {
             id: "contrast-trim-charcoal",
@@ -1321,7 +1334,7 @@
             desc: "A relaxed crew-neck sweater in deep charcoal grey, finished with crisp white contrast trim at the neck, cuffs and hem. The smooth, fine knit feels soft and substantial, with a dropped-shoulder fit that sits comfortably over the body. Wear it with tailored trousers for a refined everyday look, or with denim for relaxed cooler days.",
             fabric: "Smooth, fine-gauge knit with a soft, clean finish and a comfortable mid-weight feel. Ribbed detailing at the crew neck, cuffs and hem adds structure and shape retention.",
             care: "Hand wash cold or dry clean; dry flat and do not tumble dry.",
-            images: ["assets/images/7-1.jpg", "assets/images/7-2.jpg"]
+            images: ["images/7-1.jpg", "images/7-2.jpg"]
           },
           {
             id: "brushed-crew-black",
@@ -1336,7 +1349,7 @@
             desc: "A classic crew-neck sweater in deep black, knitted with a soft, brushed finish. It has a relaxed, slightly oversized fit with ribbed trims at the neck, cuffs and hem for a clean, structured shape. Warm and comfortable without feeling heavy, it pairs easily with tailored trousers or denim for cool evenings and understated everyday wear.",
             fabric: "Soft brushed knit with a smooth, slightly fuzzy surface and a warm mid-weight feel, finished with fine ribbing at the crew neck, cuffs and hem.",
             care: "Hand wash cold or dry clean; dry flat and keep away from direct heat.",
-            images: ["assets/images/8-1.jpg", "assets/images/8-2.jpg"]
+            images: ["images/8-1.jpg", "images/8-2.jpg"]
           },
           {
             id: "textured-crew-royal",
@@ -1351,7 +1364,7 @@
             desc: "A relaxed crew-neck sweater in vivid royal blue, knitted with a soft, fluffy textured surface. It sits with an easy, slightly relaxed fit and ribbed trims at the neck, cuffs and hem. Warm and comfortable without feeling heavy, it pairs quietly with light trousers for cooler days and evenings.",
             fabric: "Soft, fluffy textured knit with a brushed, slightly looped surface and a warm mid-weight feel. Finished with ribbed detailing at the crew neckline, cuffs and hem.",
             care: "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry.",
-            images: ["assets/images/10-1.jpg", "assets/images/10-2.jpg"]
+            images: ["images/10-1.jpg", "images/10-2.jpg"]
           },
           {
             id: "zip-polo-navy",
@@ -1366,7 +1379,7 @@
             desc: "A short-sleeve cable-knit polo in deep navy, finished with a classic collar and a short front zip. The textured knit feels soft and structured, with a clean, tailored fit through the body and sleeves. A small red embroidered detail at the chest adds a quiet touch of character. Wear it with light trousers for smart daytime outings or relaxed evenings.",
             fabric: "Fine cable-knit with a soft, smooth finish and a structured, mid-weight feel. Ribbed collar, cuffs and hem hold their shape for a clean, polished look.",
             care: "Machine wash cold on a gentle cycle, dry flat and cool iron if needed.",
-            images: ["assets/images/11-1.jpg", "assets/images/11-2.jpg"]
+            images: ["images/11-1.jpg", "images/11-2.jpg"]
           },
           {
             id: "zip-polo-dark-brown",
@@ -1381,7 +1394,7 @@
             desc: "A short-sleeve knit polo in deep dark brown, crafted with a fine cable-knit texture, a classic polo collar and a short front zip. A small embroidered motif on the chest adds a quiet, refined detail. It offers a clean, tailored fit with ribbed trims at the cuffs and hem, making it suited to smart daytime outings and relaxed evenings alike.",
             fabric: "Fine cable-knit with a soft, structured texture and a smooth, clean finish, finished with ribbed trims at the collar, cuffs and hem.",
             care: "Hand wash cold or gentle machine wash; dry flat and avoid direct heat.",
-            images: ["assets/images/12-1.jpg", "assets/images/12-2.jpg"]
+            images: ["images/12-1.jpg", "images/12-2.jpg"]
           },
           {
             id: "zip-polo-black",
@@ -1396,7 +1409,7 @@
             desc: "A short-sleeve knit polo in deep black, with a classic polo collar and a refined half-zip front. The fine cable-knit texture adds quiet depth, while the tailored fit sits cleanly through the body. Finished with a small red embroidered emblem at the chest and ribbed trims. Wear it for smart daytime outings, evening dinners, or a polished weekend look.",
             fabric: "Fine cable-knit with a soft, smooth hand feel and a structured yet breathable finish, with ribbed collar, cuffs, and hem.",
             care: "Machine wash cold on a gentle cycle, dry flat, and do not bleach.",
-            images: ["assets/images/13-1.jpg", "assets/images/13-2.jpg"]
+            images: ["images/13-1.jpg", "images/13-2.jpg"]
           },
           {
             id: "cable-crew-beige",
@@ -1411,7 +1424,7 @@
             desc: "A refined crew-neck sweater in a soft beige tone, detailed with vertical cable-knit panels across the front. The fine, textured knit feels warm and comfortable, with a clean regular fit and ribbed neck, cuffs and hem. Wear it over a shirt or on its own for cool evenings, quiet gatherings and considered everyday dressing.",
             fabric: "A fine, soft-feel knit with raised cable detailing on the front and a subtly textured finish on the sleeves. Mid-weight with a smooth, structured drape and ribbed trims for a neat finish.",
             care: "Hand wash cold or dry clean, dry flat and do not bleach.",
-            images: ["assets/images/14-1.jpg", "assets/images/14-2.jpg"]
+            images: ["images/14-1.jpg", "images/14-2.jpg"]
           },
           {
             id: "cable-crew-black",
@@ -1426,7 +1439,7 @@
             desc: "A classic crew-neck sweater in deep black, detailed with raised vertical cable-knit panels down the front. The mid-weight knit feels soft and structured, with a regular fit and ribbed cuffs and hem that sit cleanly. Wear it on its own with tailored trousers or layered under a coat for cooler evenings.",
             fabric: "Mid-weight knit with a soft, textured finish. Raised vertical cable-knit panels run down the front, contrasted by a finer textured knit on the sleeves, with ribbed detailing at the crew neck, cuffs and hem.",
             care: "Hand wash cold or dry clean, dry flat and store folded.",
-            images: ["assets/images/15-1.jpg", "assets/images/15-2.jpg"]
+            images: ["images/15-1.jpg", "images/15-2.jpg"]
           },
           {
             id: "cable-crew-light-grey",
@@ -1441,7 +1454,7 @@
             desc: "A refined crew-neck sweater in soft light grey, finished with vertical cable-knit panels at the front and a subtly textured knit across the sleeves. It offers a comfortable, regular fit with ribbed trims at the neck, cuffs and hem for a clean, structured finish. Warm yet easy to layer, it is made for cool evenings, relaxed gatherings and understated everyday dressing.",
             fabric: "Soft, mid-weight knit with a smooth body, raised cable-knit detailing at the front and a fine textured pattern on the sleeves. Ribbed trims add structure, with a clean, premium finish throughout.",
             care: "Hand wash cold or dry clean. Dry flat and do not tumble dry.",
-            images: ["assets/images/16-1.jpg", "assets/images/16-2.jpg"]
+            images: ["images/16-1.jpg", "images/16-2.jpg"]
           },
           {
             id: "striped-mock-grey-cream",
@@ -1456,7 +1469,7 @@
             desc: "A refined mock-neck sweater in soft grey, finished with a wide cream stripe across the chest and sleeves for a clean, understated contrast. The smooth, textured knit and ribbed neckline, cuffs and hem offer gentle warmth and a comfortable regular fit. Wear it with tailored trousers for smart-casual days and cool evenings.",
             fabric: "Soft, smooth knit with a fine textured finish and a comfortable mid-weight feel, finished with ribbed trims at the neckline, cuffs and hem.",
             care: "Hand wash cold with mild detergent, dry flat in shade, and do not bleach or tumble dry.",
-            images: ["assets/images/17-1.jpg", "assets/images/17-2.jpg"]
+            images: ["images/17-1.jpg", "images/17-2.jpg"]
           },
           {
             id: "striped-mock-camel",
@@ -1471,7 +1484,7 @@
             desc: "A refined mock-neck sweater in warm camel, broken by wide cream stripes across the chest and sleeves. The fine ribbed knit feels soft and smooth, with a regular fit that sits cleanly without bulk. A small gold-tone detail adds a quiet finishing touch. Wear it for cool evenings, smart-casual days and understated winter layering.",
             fabric: "Fine ribbed knit with a smooth, soft hand-feel and a clean, structured finish. Mid-weight with a comfortable drape, finished with ribbed trims at the mock neck, cuffs and hem.",
             care: "Hand wash cold or dry clean. Do not bleach. Dry flat in shade.",
-            images: ["assets/images/18-1.jpg", "assets/images/18-2.jpg"]
+            images: ["images/18-1.jpg", "images/18-2.jpg"]
           },
           {
             id: "ribbed-crew-light-grey",
@@ -1486,7 +1499,7 @@
             desc: "A refined crew-neck sweater in a fine vertical rib knit, with a soft, lightly brushed finish and clean raglan shoulders. It sits in a regular, easy fit with ribbed cuffs and hem for a neat, tailored finish. Warm without weight, it layers quietly over a shirt or stands alone with tailored trousers for cooler days and refined evenings.",
             fabric: "Fine rib knit with a soft, lightly brushed surface and a smooth, mid-weight feel. Clean ribbed trims at the neck, cuffs and hem.",
             care: "Hand wash cold with mild detergent, dry flat and do not bleach.",
-            images: ["assets/images/19-1.jpg", "assets/images/19-2.jpg"]
+            images: ["images/19-1.jpg", "images/19-2.jpg"]
           },
           {
             id: "ribbed-crew-burgundy",
@@ -1501,7 +1514,7 @@
             desc: "A refined crew-neck sweater in a deep burgundy, knitted with a clean vertical rib for subtle texture and warmth. The soft, mid-weight knit sits in a regular, comfortable fit with raglan sleeves and ribbed cuffs and hem. Wear it on its own with tailored trousers for a polished look, or layered over a shirt on cooler days.",
             fabric: "Soft, mid-weight ribbed knit with a smooth, slightly brushed finish and a fine vertical rib texture throughout. The knit feels warm and substantial, yet flexible, with neat ribbing at the neckline, cuffs and hem for a clean, structured finish.",
             care: "Hand wash cold with mild detergent, dry flat, and do not bleach or tumble dry.",
-            images: ["assets/images/20-1.jpg", "assets/images/20-2.jpg"]
+            images: ["images/20-1.jpg", "images/20-2.jpg"]
           },
           {
             id: "ribbed-crew-warm-beige",
@@ -1516,7 +1529,7 @@
             desc: "A classic crew-neck sweater in a warm beige ribbed knit, finished with raglan shoulders and ribbed cuffs and hem. It has a soft, textured feel and a clean regular fit that sits neatly on its own or layered over a shirt. Made for cooler days, quiet evenings and refined everyday wear.",
             fabric: "Soft ribbed knit with a fine vertical texture and a smooth, warm finish. A comfortable mid-weight knit with ribbed trims at the neck, cuffs and hem.",
             care: "Hand wash cold or dry clean, dry flat and store folded.",
-            images: ["assets/images/21-1.jpg", "assets/images/21-2.jpg"]
+            images: ["images/21-1.jpg", "images/21-2.jpg"]
           },
           {
             id: "striped-polo-sky-blue",
@@ -1530,7 +1543,7 @@
             desc: "A short-sleeve knit polo in soft sky blue and cream stripes, with a classic polo collar and an open V placket. The fine, smooth knit feels light and breathable, with a regular fit and ribbed cuffs and hem that hold their shape. Made for relaxed days, warm afternoons and effortless smart-casual looks.",
             fabric: "Fine, smooth knit with a light, breathable feel and a clean striped finish. Ribbed trims at the collar, cuffs and hem add gentle structure while keeping the silhouette soft and refined.",
             care: "Machine wash cold on a gentle cycle, dry flat away from direct sunlight.",
-            images: ["assets/images/22-1.jpg", "assets/images/22-2.jpg"]
+            images: ["images/22-1.jpg", "images/22-2.jpg"]
           },
           {
             id: "striped-polo-navy-white",
@@ -1546,7 +1559,7 @@
             desc: "A short-sleeve knit polo in bold navy and white stripes, with a classic polo collar and a clean ribbed hem. The fine knit feels smooth and structured, with a neat regular fit that sits comfortably through the body. Wear it with tailored trousers or chinos for daytime occasions, smart-casual evenings, and relaxed weekends.",
             fabric: "Fine, smooth knit with a soft, structured hand feel and a clean ribbed finish at the collar and hem.",
             care: "Machine wash cold on a gentle cycle, reshape and dry flat.",
-            images: ["assets/images/23-1.jpg", "assets/images/23-2.jpg"]
+            images: ["images/23-1.jpg", "images/23-2.jpg"]
           },
           {
             id: "striped-polo-burgundy-white",
@@ -1562,7 +1575,7 @@
             desc: "A short-sleeve knit polo in bold burgundy and white vertical stripes, finished with a solid burgundy collar and ribbed cuffs and hem. The fine, smooth knit feels soft and breathable, with a clean, regular fit that sits neatly at the waist. Wear it for relaxed daytime occasions, smart-casual gatherings, and warm-weather outings with light trousers.",
             fabric: "Fine-gauge knit with a smooth, soft finish and a light, breathable feel. Ribbed trims at the collar, cuffs, and hem give the piece a neat, structured finish.",
             care: "Machine wash cold on a gentle cycle and dry flat in the shade.",
-            images: ["assets/images/24-1.jpg", "assets/images/24-2.jpg"]
+            images: ["images/24-1.jpg", "images/24-2.jpg"]
           },
           {
             id: "quarter-zip-burgundy",
@@ -1577,7 +1590,7 @@
             desc: "A refined cable-knit sweater in deep burgundy, cut in a regular fit with a quarter-zip mock neck for easy layering. The textured cable pattern, ribbed cuffs and hem, and subtle chest embroidery give it a soft, substantial feel with a clean, polished finish. Wear it over a tee or shirt for cool evenings, smart-casual days, and understated winter layering.",
             fabric: "Soft, mid-weight cable-knit with a defined textured pattern, smooth ribbed collar, cuffs and hem, and a clean, structured finish.",
             care: "Hand wash cold or machine wash on a gentle cycle, dry flat and do not bleach.",
-            images: ["assets/images/25-1.jpg"]
+            images: ["images/25-1.jpg"]
           },
           {
             id: "quarter-zip-cream",
@@ -1592,7 +1605,7 @@
             desc: "A cream cable-knit sweater with a quarter-zip stand collar, a refined zip detail, and a small embroidered motif on the chest. The soft, textured knit offers comfortable warmth in a clean, regular fit with ribbed cuffs and hem. Wear it over a tee for cool evenings, relaxed gatherings, or understated daytime layering.",
             fabric: "Soft cable-knit texture with a warm, smooth finish, ribbed cuffs and hem, and a structured quarter-zip collar.",
             care: "Hand wash cold or dry clean; dry flat and avoid tumble drying.",
-            images: ["assets/images/26-1.jpg"]
+            images: ["images/26-1.jpg"]
           },
           {
             id: "quarter-zip-navy",
@@ -1607,7 +1620,7 @@
             desc: "A refined cable-knit sweater in deep navy, with a stand collar and a smooth quarter zip finished with a tan leather pull. The textured cable pattern, ribbed cuffs and hem, and small embroidered chest detail give it a warm, structured feel with a clean, regular fit. Layer it over a tee or shirt for cool evenings, smart-casual days, and quiet winter outings.",
             fabric: "Mid-weight cable knit with a soft, textured hand feel and a smooth, structured finish. Ribbed trims at the cuffs and hem hold their shape.",
             care: "Gentle cold wash, dry flat, and do not tumble dry.",
-            images: ["assets/images/27-1.jpg"]
+            images: ["images/27-1.jpg"]
           },
           {
             id: "baggy-joggers-black-004",
@@ -1622,7 +1635,7 @@
             desc: "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
             fabric: "Fine ribbed knit with a smooth, even texture and a soft, breathable feel. Lightweight with gentle stretch and a clean, structured drape.",
             care: "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade.",
-            images: ["assets/images/28-1.jpg"]
+            images: ["images/28-1.jpg"]
           },
           {
             id: "baggy-joggers-white-001",
@@ -1637,7 +1650,7 @@
             desc: "A relaxed baggy jogger in soft white, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
             fabric: "Soft, fine-ribbed knit with a smooth, breathable feel and a light, comfortable weight.",
             care: "Machine wash cold with like colours and dry in the shade.",
-            images: ["assets/images/29-1.jpg"]
+            images: ["images/29-1.jpg"]
           },
           {
             id: "baggy-joggers-black-005",
@@ -1652,7 +1665,7 @@
             desc: "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
             fabric: "Fine ribbed knit with a smooth, matte finish and a soft, stretchy feel, with a clean, structured drape.",
             care: "Machine wash cold with like colours, do not bleach, and dry in shade.",
-            images: ["assets/images/30-1.jpg"]
+            images: ["images/30-1.jpg"]
           },
           {
             id: "baggy-joggers-black-006",
@@ -1667,7 +1680,7 @@
             desc: "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
             fabric: "Fine ribbed knit with a smooth, matte finish and a soft, stretchy hand feel. Lightweight and breathable, with a clean, close-knit structure that holds its shape.",
             care: "Machine wash cold with like colours and dry in the shade.",
-            images: ["assets/images/31-1.jpg"]
+            images: ["images/31-1.jpg"]
           },
           {
             id: "baggy-joggers-black-007",
@@ -1682,7 +1695,7 @@
             desc: "A relaxed baggy jogger in soft black, with an elasticated drawstring waist, side pockets and elasticated cuffs. The loose, easy fit feels comfortable all day, with a calm, laid-back finish. Made for slow mornings, travel and easy days at home or out.",
             fabric: "Fine ribbed knit with a smooth, soft finish and a light, breathable feel, with gentle stretch that holds its shape.",
             care: "Machine wash cold on a gentle cycle and dry in shade.",
-            images: ["assets/images/32-1.jpg"]
+            images: ["images/32-1.jpg"]
           },
           {
             id: "graphic-track-pants-black",
@@ -1697,7 +1710,7 @@
             desc: "A relaxed wide-leg track pant in deep black, finished with white side stripes and a bold white graphic print down the legs. The elasticated drawstring waist and loose, straight fit offer easy comfort and effortless movement. Made for relaxed days, casual outings, and understated street styling with a simple top and clean trainers.",
             fabric: "Soft, smooth sweat fabric with a matte finish and a comfortable medium weight that drapes cleanly in a wide-leg silhouette.",
             care: "Machine wash cold with similar colours, do not bleach, and line dry in shade.",
-            images: ["assets/images/33-1.jpg"]
+            images: ["images/33-1.jpg"]
           },
           {
             id: "cable-crew-taupe",
@@ -1713,7 +1726,7 @@
             fabric: "Soft, mid-weight knit with a fine textured cable-inspired pattern and a smooth, matte finish. Ribbed crew neckline, cuffs and hem hold their shape for a clean, refined look.",
             care: "Hand wash in cold water or dry clean, dry flat away from direct sunlight.",
             sizeChart: { wholesaler: "BRAVION", columns: ["Chest (inch)", "Length (inch)"], rows: [{ size: "M", values: ["42", "26"] }, { size: "L", values: ["44", "27"] }, { size: "XL", values: ["46", "28"] }], photo: null },
-            images: ["assets/images/34-1.jpg"]
+            images: ["images/34-1.jpg"]
           }
         ];
         var PRODUCT = PRODUCTS[0];
@@ -1819,8 +1832,8 @@
            cleanLiveSizeChart). Photos
            are validated one by one by cleanLiveImages: a full
            https:// URL (Cloudinary) is used exactly as given; a local
-           "images/<id>-1.jpg" path is re-based to "assets/images/…"
-           and used only when that file is baked into this build, so
+           "images/<id>-1.jpg" path is used as-is, and only when that
+           file is baked into this build, so
            an entry can never point the page at a missing photo; if no
            entry is usable, the baked-in photos stay. Category, SKU and
            colour are NEVER taken from the JSON — the baked-in values
@@ -1841,8 +1854,8 @@
            entry may be a full photo URL (https://… — e.g. a Cloudinary
            upload from the dashboard), used exactly as given, or a
            local path from the dashboard repo layout ("images/<id>-1.jpg"),
-           re-based onto this page's "assets/" prefix and used only
-           when that exact file is baked into this build. Anything else
+           used as-is and only when that exact file is baked into this
+           build. Anything else
            is dropped; when nothing usable remains, null is returned
            and the product keeps its baked-in photos. */
         function cleanLiveImages(raw) {
@@ -1860,7 +1873,7 @@
               url = s;
             } else {
               var rel = s.replace(/^\.\//, "").replace(/^\//, "");
-              if (rel.indexOf("assets/") !== 0) rel = "assets/" + rel;
+              if (rel.indexOf("assets/") === 0) rel = rel.slice("assets/".length);
               if (BAKED_IMAGES[rel]) url = rel;
             }
             if (url && !seen[url]) { seen[url] = true; out.push(url); }
@@ -3646,7 +3659,13 @@
         var fitPending = {};
         var PRODUCT_SRC = {};
         PRODUCTS.forEach(function (p) {
-          p.images.forEach(function (s) { PRODUCT_SRC[s] = true; });
+          p.images.forEach(function (s) {
+            PRODUCT_SRC[s] = true;
+            /* Demo fallback variant (see the <head> photo fallback):
+               the same photo retried under the "assets/" prefix still
+               gets the Auto HD treatment. */
+            if (s.indexOf("images/") === 0) PRODUCT_SRC["assets/" + s] = true;
+          });
         });
 
         /* Detect the subject box of a loaded photo. The backdrop colour
