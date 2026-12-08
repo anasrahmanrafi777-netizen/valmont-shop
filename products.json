@@ -299,7 +299,7 @@
     "sku": "VLM-KNT-CAM-001"
   },
   {
-    "care": "Hand wash cold with mild detergent, dry flat, and do not bleach.",
+    "care": "Hand wash cold with mild detergent, dry flat and do not bleach.",
     "category": "Winter",
     "color_label": "Light Grey",
     "compare_price": null,
@@ -764,7 +764,10 @@
     "description": "A long-sleeve knit polo in deep burgundy, with a classic polo collar and a short front zip. The fine, textured knit feels soft and smooth in a regular fit, with ribbed cuffs and hem for a clean, refined finish. Made for cool evenings and smart everyday layering.",
     "fabric": "Fine-knit with a smooth, subtly textured surface and a soft, mid-weight feel. Finished with ribbed cuffs and hem for a clean, structured finish.",
     "id": 38,
-    "images": [],
+    "images": [
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796650118/hg1tg6yoiqntsvd9dzoj.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796650119/e14lqbr37flyjzry35w8.jpg"
+    ],
     "name": "Premium Zip-Neck Knit Polo — Burgundy",
     "price": 890,
     "size_chart": null,
