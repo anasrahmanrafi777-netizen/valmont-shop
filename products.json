@@ -192,8 +192,9 @@
     "fabric": "A fine, soft-feel knit with raised cable detailing on the front and a subtly textured finish on the sleeves. Mid-weight with a smooth, structured drape and ribbed trims for a neat finish.",
     "id": 14,
     "images": [
-      "images/14-1.jpg",
-      "images/14-2.jpg"
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796808942/oeglsczqnf5dkrecpkaj.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796807392/iz4yaozl4iooa1zhc6lm.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796807392/aeiao0edshsg78bbcbbj.jpg"
     ],
     "name": "Premium Cable-Knit Crew Sweater —",
     "price": 890,
@@ -216,7 +217,7 @@
     "id": 18,
     "images": [
       "images/18-1.jpg",
-      "images/18-2.jpg"
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796818394/hkzsk8joyi2bqxu2fzr9.jpg"
     ],
     "name": "Premium Striped Mock-Neck Knit Sweater —",
     "price": 890,
@@ -228,8 +229,7 @@
     },
     "sizes": "M, L, XL",
     "sku": "VLM-KNT-CAM-001"
-  }
-,
+  },
   {
     "care": "Hand wash cold with mild detergent, dry flat and do not bleach.",
     "category": "Winter",
@@ -240,7 +240,8 @@
     "id": 19,
     "images": [
       "images/19-1.jpg",
-      "images/19-2.jpg"
+      "images/19-2.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817756/qss8exzcyhcpnh6exebm.jpg"
     ],
     "name": "Premium Ribbed Knit Crew Sweater — Light Grey",
     "price": 890,
@@ -263,7 +264,8 @@
     "id": 20,
     "images": [
       "images/20-1.jpg",
-      "images/20-2.jpg"
+      "images/20-2.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817757/rcef3rc1kce6xr7olrrq.jpg"
     ],
     "name": "Premium Ribbed Knit Crew Sweater — Burgundy",
     "price": 890,
@@ -286,7 +288,8 @@
     "id": 21,
     "images": [
       "images/21-1.jpg",
-      "images/21-2.jpg"
+      "images/21-2.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817758/cc2yrvjojnn5zlkjfcl5.jpg"
     ],
     "name": "Premium Ribbed Knit Crew Sweater — Warm Beige",
     "price": 890,
@@ -373,7 +376,10 @@
     "fabric": "Soft cable-knit texture with a warm, smooth finish, ribbed cuffs and hem, and a structured quarter-zip collar.",
     "id": 26,
     "images": [
-      "images/26-1.jpg"
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796808943/fqcpjn5lrygo9ajkqkzk.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796807209/gw1uicdk3j1k9lpwioem.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796807209/ozyz6kzpokf7yzp30jl0.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796807224/nwrxltmqn8o3arvtppml.jpg"
     ],
     "name": "Premium Cable-Knit Quarter-Zip Sweater —",
     "price": 899,
@@ -518,8 +524,7 @@
     },
     "sizes": "30, 32, 34, 36",
     "sku": "VLM-PNT-BLK-001"
-  }
-,
+  },
   {
     "care": "Hand wash in cold water or dry clean, dry flat away from direct sunlight.",
     "category": "Winter",
@@ -696,8 +701,8 @@
     "fabric": "Soft, medium-weight cable knit with a raised, textured pattern and a smooth, clean finish. Ribbed crew neckline, cuffs and hem hold their shape for a neat, tailored look.",
     "id": 40,
     "images": [
-      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/bmu9qyzxmfzhllf1jarq.jpg",
-      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/bdqirgp1psrh9ixdvgxh.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817754/auwj4o75ag5ptabcp8ec.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817755/gjrhjdvogqzvnv20sixj.jpg",
       "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/qclozp6dovjbrno62xek.jpg",
       "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/ynblm0f8ibm5fa68hmme.jpg",
       "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/p4bllytvmdvwoh1zsg5c.jpg",
