@@ -331,13 +331,15 @@
       @media (min-width: 640px) { .rail-box { padding-left: 1.5rem; padding-right: 1.5rem; } }
       .rail-wrap { position: relative; min-width: 0; }
       .rail-line { position: absolute; left: 0; right: 0; top: 26px; height: 3px; border-radius: 999px; background: #3a3a3a; }
-      .rail-scroll { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem 0.25rem; scrollbar-width: none; -ms-overflow-style: none; }
-      .rail-scroll::-webkit-scrollbar { display: none; }
-      .rail-item { flex: 0 0 150px; width: 150px; min-width: 0; scroll-snap-align: center; text-align: center; padding: 0; }
+      .rail-viewport { position: relative; overflow: hidden; max-width: 1024px; margin: 0 auto; touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+      .rail-track { display: flex; gap: 0.5rem; width: max-content; padding: 0.5rem 0; will-change: transform; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+      .rail-track.no-anim { transition: none; }
+      .rail-track.dragging { cursor: grabbing; }
+      .rail-item { flex: 0 0 150px; width: 150px; min-width: 0; text-align: center; padding: 0; background: none; border: none; color: inherit; cursor: pointer; }
       @media (min-width: 640px) { .rail-item { flex-basis: 190px; width: 190px; } }
       .hanger-hook { position: relative; z-index: 2; display: block; border: 2px solid #2b2b2b; border-bottom: none; border-radius: 999px 999px 0 0; width: 14px; height: 18px; margin: 0 auto; }
       .hanger-bar { position: relative; z-index: 2; display: block; border-bottom: 2px solid #2b2b2b; border-left: 2px solid #2b2b2b; border-right: 2px solid #2b2b2b; border-radius: 0 0 4px 4px; width: 74px; height: 10px; margin: -2px auto 0; }
-      .rail-img { display: block; width: 100%; height: 210px; object-fit: contain; margin-top: 0.25rem; filter: drop-shadow(0 16px 16px rgba(60,55,40,0.3)); transform: scale(0.95); opacity: 0.9; transition: transform 0.3s ease, opacity 0.3s ease; }
+      .rail-img { display: block; width: 100%; height: 210px; object-fit: contain; margin-top: 0.25rem; filter: drop-shadow(0 16px 16px rgba(60,55,40,0.3)); transform: scale(0.95); opacity: 0.9; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1); -webkit-user-drag: none; }
       @media (min-width: 640px) { .rail-img { height: 260px; } }
       .rail-item.sel .rail-img { transform: scale(1.1); opacity: 1; }
       .rail-name { display: block; min-height: 3.1em; padding: 0.35rem 0.25rem 0; font-size: 12px; font-weight: 600; line-height: 1.35; white-space: normal; overflow-wrap: break-word; }
@@ -347,13 +349,14 @@
       .rail-arrow { display: flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; border-radius: 999px; font-size: 18px; }
       .rail-arrow[disabled] { opacity: 0.4; cursor: default; }
       .rail-count { font-size: 14px; font-variant-numeric: tabular-nums; }
-      .rail-detail { display: block; width: 100%; margin: 1rem auto 0; padding: 0; text-align: center; min-height: 2.25rem; }
+      .rail-detail { display: block; width: 100%; margin: 1rem auto 0; padding: 0; text-align: center; min-height: 2.25rem; background: none; border: none; color: inherit; cursor: pointer; animation: rail-detail-in 1.2s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      @keyframes rail-detail-in { from { opacity: 0.45; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
       .rail-detail .rd-name { display: block; font-size: 14px; font-weight: 600; line-height: 1.45; white-space: normal; overflow-wrap: break-word; }
       .rail-detail .rd-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.35rem 1rem; margin-top: 0.35rem; font-size: 14px; }
       .rail-detail .rd-sizes { color: var(--dim); letter-spacing: 0.08em; }
       .rail-detail .rd-price { display: block; margin-top: 0.35rem; font-size: 14px; font-weight: 500; }
 
-      @media (prefers-reduced-motion: reduce) { .rail-img { transition: none; } }
+      @media (prefers-reduced-motion: reduce) { .rail-img, .rail-track { transition: none; } .rail-detail { animation: none; } }
       .lookbook-img { width: 100%; aspect-ratio: 1697 / 927; object-fit: cover; display: block; background: var(--greige-card); margin-top: 2rem; }
       .journal-grid { display: grid; gap: 1rem; grid-template-columns: 1fr; margin-top: 2rem; }
       @media (min-width: 640px) { .journal-grid { grid-template-columns: repeat(3, 1fr); } }
@@ -836,7 +839,7 @@
             <div class="rail-box">
               <div class="rail-wrap">
                 <div class="rail-line" aria-hidden="true"></div>
-                <div class="rail-scroll" id="wardrobeRail"></div>
+                <div class="rail-viewport" id="wardrobeRailViewport"><div class="rail-track" id="wardrobeRail"></div></div>
               </div>
             </div>
             <div class="rail-selected" id="wardrobeSelected"></div>
@@ -2872,82 +2875,251 @@
         function renderRecent() {
           if (homeRendered) renderHomeSections();
         }
+        /* VALMONT wardrobe order — baked from the owner dashboard
+           (settings.wardrobe_order). AUTO-SYNC: replace the array value
+           only; never remove this constant or the rail claiming below. */
+        var WARDROBE_ORDER = [14, 10, 8, 7, 6];
+        function productByDashboardId(id) {
+          for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].dashboardId === id) return PRODUCTS[i];
+          return null;
+        }
         /* Winter wardrobe rail — the dashboard's hanger carousel.
            Names wrap in full (no truncation), the selected piece
            below the rail shows its full name, colour, sizes and
-           price, and tapping a piece opens it, like the dashboard. */
+           price, and tapping a piece opens it, like the dashboard.
+           Auto-slide (same behaviour as the approved demo): the rail
+           glides to the next piece every 2 seconds with a smooth
+           1.2s transform glide, looping back to the first piece
+           after the last. The track renders three copies of the list
+           and the selected piece is always centred, so the loop
+           glides forward onto a clone and then settles back
+           invisibly (1350ms loop-settle). It pauses while the
+           customer hovers over or touches/drags the rail, and the
+           2-second timer restarts after any interaction, including
+           a Next/Prev tap. */
+        var railState = null;
         function renderWardrobe(list) {
+          var viewport = document.getElementById("wardrobeRailViewport");
           var rail = document.getElementById("wardrobeRail");
           var selBox = document.getElementById("wardrobeSelected");
-          if (!rail || !selBox || !list.length) return;
-          var index = 0;
-          rail.innerHTML = list.map(function (p, i) {
-            return (
-              '<button type="button" class="rail-item' + (i === 0 ? " sel" : "") + '" data-i="' + i + '" aria-label="View ' + p.name + '"' + (i === 0 ? ' aria-current="true"' : "") + ">" +
-              '<span class="hanger-hook" aria-hidden="true"></span>' +
-              '<span class="hanger-bar" aria-hidden="true"></span>' +
-              '<img class="rail-img" src="' + p.images[0] + '" alt="' + p.name + '" />' +
-              '<span class="rail-name">' + p.name + "</span>" +
-              '<span class="rail-price">' + tk(p.price) + "</span></button>"
-            );
-          }).join("");
-          var items = Array.prototype.slice.call(rail.querySelectorAll(".rail-item"));
-          function paint() {
-            var p = list[index];
-            items.forEach(function (el, i) {
-              el.classList.toggle("sel", i === index);
-              if (i === index) el.setAttribute("aria-current", "true");
-              else el.removeAttribute("aria-current");
-            });
+          if (!viewport || !rail || !selBox || !list.length) return;
+          if (railState) {
+            window.clearTimeout(railState.advanceTimer);
+            window.clearTimeout(railState.settleTimer);
+            if (railState.ro) railState.ro.disconnect();
+          }
+          var n = list.length;
+          /* Track position: 0..n-1 are the real pieces; -1 and n are the
+             clone positions the loop glides onto before settling back. */
+          var base = n > 1 ? n : 0;
+          var copies = n > 1 ? [-1, 0, 1] : [0];
+          var st = {
+            list: list, n: n, pos: 0, animate: true, dragTx: null,
+            dims: { vw: 0, itemW: 0, step: 0 },
+            hovering: false, pressing: false, suppressClickUntil: 0,
+            drag: null, advanceTimer: 0, settleTimer: 0, ro: null
+          };
+          railState = st;
+          st.index = function () { return ((st.pos % n) + n) % n; };
+          st.txFor = function (p) { return st.dims.vw / 2 - st.dims.itemW / 2 - (base + p) * st.dims.step; };
+          st.applyTransform = function () {
+            var tx = st.dragTx !== null ? st.dragTx : st.txFor(st.pos);
+            rail.classList.toggle("no-anim", !(st.animate && st.dragTx === null));
+            rail.classList.toggle("dragging", st.dragTx !== null);
+            rail.style.transform = "translate3d(" + tx + "px, 0, 0)";
+          };
+          st.measure = function () {
+            var first = rail.children[0];
+            var second = rail.children[1];
+            if (!first) return;
+            var itemW = first.offsetWidth;
+            var step = second ? second.offsetLeft - first.offsetLeft : itemW + 8;
+            st.dims = { vw: viewport.clientWidth, itemW: itemW, step: step };
+            st.applyTransform();
+          };
+          st.currentTx = function () {
+            var transform = window.getComputedStyle(rail).transform;
+            if (!transform || transform === "none") return st.dragTx !== null ? st.dragTx : st.txFor(st.pos);
+            try { return new DOMMatrixReadOnly(transform).m41; } catch (e) { return st.txFor(st.pos); }
+          };
+          /* Auto-advance every 2 seconds, start-to-start: the timer is
+             set when a piece becomes current (glide start) and restarted
+             whenever the piece changes or the pause lifts, so an arrow
+             tap or a drag also pushes the next automatic slide a full
+             2 seconds out. */
+          st.scheduleAdvance = function () {
+            window.clearTimeout(st.advanceTimer);
+            if (st.hovering || st.pressing || n <= 1) return;
+            st.advanceTimer = window.setTimeout(function () { st.setPos(st.pos + 1); }, 2000);
+          };
+          st.setPos = function (p) {
+            st.pos = p;
+            /* After a loop glide onto a clone (-1 or n), settle back to
+               the real piece with the transition off — the copies are
+               identical, so this shift is invisible. */
+            if (n > 1 && (p < 0 || p >= n)) {
+              window.clearTimeout(st.settleTimer);
+              st.settleTimer = window.setTimeout(function () {
+                if (railState !== st) return;
+                st.animate = false;
+                st.pos = ((st.pos % n) + n) % n;
+                st.applyTransform();
+                requestAnimationFrame(function () {
+                  requestAnimationFrame(function () { st.animate = true; st.applyTransform(); });
+                });
+                st.paint();
+              }, 1350);
+            }
+            st.paint();
+          };
+          /* Arrow step. Mid-loop (sitting on the first piece's clone)
+             the track first settles invisibly to the real first piece,
+             then glides on. Arrows do not loop (Prev disabled at the
+             first piece, Next at the last) — pre-existing behaviour. */
+          st.stepBy = function (dir) {
+            if (st.pos === n && dir > 0) {
+              st.animate = false;
+              st.pos = 0;
+              st.applyTransform();
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () { st.animate = true; st.setPos(1); });
+              });
+              return;
+            }
+            if (st.pos === -1 && dir < 0) {
+              st.animate = false;
+              st.pos = n - 1;
+              st.applyTransform();
+              requestAnimationFrame(function () {
+                requestAnimationFrame(function () { st.animate = true; st.setPos(n - 2); });
+              });
+              return;
+            }
+            st.setPos(st.pos + dir);
+          };
+          st.paint = function () {
+            var idx = st.index();
+            var p = list[idx];
+            var kids = rail.children;
+            for (var k = 0; k < kids.length; k++) {
+              var ci = k % n;
+              kids[k].classList.toggle("sel", ci === idx);
+              if (ci === idx) kids[k].setAttribute("aria-current", "true");
+              else kids[k].removeAttribute("aria-current");
+            }
             selBox.innerHTML =
               '<div class="rail-nav">' +
-              '<button type="button" class="rail-arrow glass-chip" id="railPrev" aria-label="Previous piece"' + (index <= 0 ? " disabled" : "") + ">\u2190</button>" +
-              '<span class="rail-count" aria-label="Rail position">' + (index + 1) + " / " + list.length + "</span>" +
-              '<button type="button" class="rail-arrow glass-chip" id="railNext" aria-label="Next piece"' + (index >= list.length - 1 ? " disabled" : "") + ">\u2192</button></div>" +
+              '<button type="button" class="rail-arrow glass-chip" id="railPrev" aria-label="Previous piece"' + (idx <= 0 ? " disabled" : "") + ">←</button>" +
+              '<span class="rail-count" aria-label="Rail position">' + (idx + 1) + " / " + list.length + "</span>" +
+              '<button type="button" class="rail-arrow glass-chip" id="railNext" aria-label="Next piece"' + (idx >= list.length - 1 ? " disabled" : "") + ">→</button></div>" +
               '<button type="button" class="rail-detail" id="railDetail" aria-label="View ' + p.name + '">' +
               '<span class="rd-name">' + p.name + "</span>" +
               '<span class="rd-meta"><span>' + (p.color || "") + '</span><span class="rd-sizes">' + (p.sizes || []).join("  ") + "</span></span>" +
               '<span class="rd-price">' + tk(p.price) + "</span></button>";
             var prev = document.getElementById("railPrev");
             var next = document.getElementById("railNext");
-            if (prev) prev.addEventListener("click", function () { goTo(index - 1); });
-            if (next) next.addEventListener("click", function () { goTo(index + 1); });
+            if (prev) prev.addEventListener("click", function () { st.stepBy(-1); });
+            if (next) next.addEventListener("click", function () { st.stepBy(1); });
             document.getElementById("railDetail").addEventListener("click", function () { openProduct(p.id); });
-          }
-          function goTo(i) {
-            index = Math.max(0, Math.min(list.length - 1, i));
-            paint();
-            var el = items[index];
-            if (el) el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-          }
-          items.forEach(function (el, i) {
+            st.applyTransform();
+            st.scheduleAdvance();
+          };
+          /* Build the track: three copies of the list so the loop can
+             glide onto a clone; the middle copy is the real one. */
+          var html = "";
+          copies.forEach(function (copy) {
+            list.forEach(function (p, i) {
+              html +=
+                '<button type="button" class="rail-item' + (i === 0 ? " sel" : "") + '" data-copy="' + copy + '" data-i="' + i + '" aria-label="View ' + p.name + '"' + (copy === 0 && i === 0 ? ' aria-current="true"' : "") + (copy !== 0 ? ' tabindex="-1" aria-hidden="true"' : "") + ">" +
+                '<span class="hanger-hook" aria-hidden="true"></span>' +
+                '<span class="hanger-bar" aria-hidden="true"></span>' +
+                '<img class="rail-img" src="' + p.images[0] + '" alt="' + p.name + '" draggable="false" />' +
+                '<span class="rail-name">' + p.name + "</span>" +
+                '<span class="rail-price">' + tk(p.price) + "</span></button>";
+            });
+          });
+          rail.innerHTML = html;
+          Array.prototype.forEach.call(rail.querySelectorAll(".rail-item"), function (el) {
             el.addEventListener("click", function () {
-              index = i;
-              paint();
+              if (Date.now() < st.suppressClickUntil) return;
+              var i = parseInt(el.getAttribute("data-i"), 10);
+              /* Glide to the copy of this piece nearest the current
+                 position, then open it. */
+              var nearest = [i - n, i, i + n].reduce(function (best, c) {
+                return Math.abs(c - st.pos) < Math.abs(best - st.pos) ? c : best;
+              });
+              st.setPos(Math.max(-1, Math.min(n, nearest)));
               openProduct(list[i].id);
             });
           });
-          var ticking = false;
-          rail.addEventListener("scroll", function () {
-            if (ticking) return;
-            ticking = true;
-            window.requestAnimationFrame(function () {
-              ticking = false;
-              var childW = rail.scrollWidth / Math.max(1, list.length);
-              var idx = Math.round(rail.scrollLeft / Math.max(1, childW));
-              if (idx !== index && idx >= 0 && idx < list.length) { index = idx; paint(); }
+          /* Hover / touch / drag handlers are bound once — they always
+             act on the current railState, so a re-render keeps working. */
+          if (!viewport._railBound) {
+            viewport._railBound = true;
+            viewport.addEventListener("pointerdown", function (e) {
+              var s = railState;
+              if (!s || s.n <= 1) return;
+              s.drag = { id: e.pointerId, startX: e.clientX, startTx: s.currentTx(), moved: false };
+              s.pressing = true;
+              s.scheduleAdvance();
             });
-          });
-          paint();
+            viewport.addEventListener("pointermove", function (e) {
+              var s = railState;
+              if (!s || !s.drag || s.drag.id !== e.pointerId) return;
+              var dx = e.clientX - s.drag.startX;
+              if (!s.drag.moved) {
+                if (Math.abs(dx) < 8) return;
+                s.drag.moved = true;
+                /* Anchor to where the track actually is right now (it
+                   may still be gliding), so the drag picks it up
+                   without a jump. */
+                s.drag.startTx = s.currentTx() - dx;
+                try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+              }
+              s.dragTx = s.drag.startTx + dx;
+              s.applyTransform();
+            });
+            var endPointer = function (e, cancelled) {
+              var s = railState;
+              if (!s) return;
+              var drag = s.drag;
+              s.drag = null;
+              s.pressing = false;
+              if (!drag || drag.id !== e.pointerId || !drag.moved) { s.scheduleAdvance(); return; }
+              s.suppressClickUntil = Date.now() + 350;
+              if (cancelled || s.dims.step <= 0) { s.dragTx = null; s.applyTransform(); s.scheduleAdvance(); return; }
+              var finalTx = drag.startTx + (e.clientX - drag.startX);
+              var posFloat = (s.dims.vw / 2 - s.dims.itemW / 2 - finalTx) / s.dims.step - (s.n > 1 ? s.n : 0);
+              var target = Math.max(-1, Math.min(s.n, Math.round(posFloat)));
+              s.dragTx = null;
+              s.setPos(target);
+            };
+            viewport.addEventListener("pointerup", function (e) { endPointer(e, false); });
+            viewport.addEventListener("pointercancel", function (e) { endPointer(e, true); });
+          }
+          var railBox = viewport.closest ? viewport.closest(".rail-box") : null;
+          if (railBox && !railBox._railBound) {
+            railBox._railBound = true;
+            railBox.addEventListener("mouseenter", function () { if (railState) { railState.hovering = true; railState.scheduleAdvance(); } });
+            railBox.addEventListener("mouseleave", function () { if (railState) { railState.hovering = false; railState.scheduleAdvance(); } });
+          }
+          st.measure();
+          if ("ResizeObserver" in window) {
+            st.ro = new ResizeObserver(function () { if (railState === st) st.measure(); });
+            st.ro.observe(viewport);
+          }
+          st.paint();
         }
+
         function renderHomeSections() {
           /* Dashboard claiming order — no product appears twice on the
              home page. Products arrive newest-first (dashboard id
              descending), exactly like the dashboard storefront:
-             Selected for winter claims the first 12 featured pieces,
-             the wardrobe rail takes the remaining featured pieces,
-             then New arrivals (8), Offers (8), Best sellers (4) and
-             Recently viewed (8) each show only pieces not already
+             the wardrobe rail claims FIRST — the owner's exact
+             WARDROBE_ORDER list in his order — Selected for winter then
+             claims the first 12 featured pieces not already in the
+             rail, then New arrivals (8), Offers (8), Best sellers (4)
+             and Recently viewed (8) each show only pieces not already
              claimed. A section with nothing new hides itself. */
           var ordered = PRODUCTS.slice().sort(function (a, b) { return b.dashboardId - a.dashboardId; });
           var claimed = {};
@@ -2959,15 +3131,22 @@
             });
             return out;
           }
+          /* Rail claims BEFORE Selected: the owner's exact wardrobe
+             list, in his order. Selected then takes the first 12
+             featured pieces not already in the rail, so no product
+             appears twice and no featured piece silently disappears. */
+          var wardrobe = claim(
+            WARDROBE_ORDER.map(function (id) { return productByDashboardId(id); })
+              .filter(function (p) { return !!p; }),
+            30
+          );
+          document.getElementById("wardrobeSection").hidden = !wardrobe.length;
+          if (wardrobe.length) renderWardrobe(wardrobe);
+
           var selectedPool = ordered.filter(function (p) { return p.featuredSelected; });
           var selected = claim(selectedPool.length ? selectedPool : ordered, 12);
           document.getElementById("selectedSection").hidden = !selected.length;
           if (selected.length) mountCards(document.getElementById("homeGrid"), selected);
-
-          var wardrobePool = ordered.filter(function (p) { return p.featuredWardrobe; });
-          var wardrobe = claim(wardrobePool.length ? wardrobePool : ordered, 30);
-          document.getElementById("wardrobeSection").hidden = !wardrobe.length;
-          if (wardrobe.length) renderWardrobe(wardrobe);
 
           var arrivals = claim(ordered, 8);
           document.getElementById("newArrivalsSection").hidden = !arrivals.length;
