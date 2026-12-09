@@ -787,28 +787,15 @@
     "description": "A refined V-neck cardigan in soft stone grey, finished with four dark buttons and ribbed cuffs and hem. Its fine, smooth knit feels soft and comfortable, with a relaxed regular fit that layers easily over a tee. Wear it open or buttoned for cool evenings, office days, and quiet, considered occasions.",
     "fabric": "Fine, smooth knit with a soft, matte finish and a comfortable medium weight. Ribbed detailing at the V-neck, cuffs, and hem for a clean, structured finish.",
     "id": 39,
-    "images": [],
+    "images": [
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796801937/s70fs3mcxlufwwycmqih.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796801937/kffrec1vmssfo4oh3dne.jpg"
+    ],
     "name": "Premium Fine-Knit V-Neck Cardigan — Stone Grey",
     "price": 1390,
     "size_chart": null,
     "size_stock": {},
     "sizes": "38,40,42",
     "sku": "VLM-KNT-STN-001"
-  },
-  {
-    "care": "Hand wash cold with mild detergent, dry flat in shade; do not bleach or tumble dry.",
-    "category": "Knitwear",
-    "color_label": "Dusty Pink",
-    "compare_price": null,
-    "description": "A classic crew-neck sweater in a soft dusty pink, worked in a raised cable-knit pattern across the front and sleeves. It has a regular, comfortable fit with ribbed trims at the neck, cuffs and hem for a clean, structured finish. Soft and warm without feeling heavy, it layers easily over a shirt or wears on its own. Ideal for cool evenings, relaxed days and understated smart-casual looks.",
-    "fabric": "Soft, medium-weight cable knit with a raised, textured pattern and a smooth, clean finish. Ribbed crew neckline, cuffs and hem hold their shape for a neat, tailored look.",
-    "id": 40,
-    "images": [],
-    "name": "Premium Cable-Knit Crew Sweater — Dusty Pink",
-    "price": 1290,
-    "size_chart": null,
-    "size_stock": {},
-    "sizes": "M, L, XL",
-    "sku": "VLM-KNT-DPK-001"
   }
 ]
