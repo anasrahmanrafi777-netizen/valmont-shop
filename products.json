@@ -299,7 +299,7 @@
     "sku": "VLM-KNT-CAM-001"
   },
   {
-    "care": "Hand wash cold with mild detergent, dry flat and do not bleach.",
+    "care": "Hand wash cold with mild detergent, dry flat, and do not bleach.",
     "category": "Winter",
     "color_label": "Light Grey",
     "compare_price": null,
@@ -778,5 +778,21 @@
     },
     "sizes": "M, L, XL",
     "sku": "VLM-KNT-BUR-004"
+  },
+  {
+    "care": "Machine wash cold on a gentle cycle; dry flat and do not bleach.",
+    "category": "Knitwear",
+    "color_label": "Stone Grey",
+    "compare_price": 1590,
+    "description": "A refined V-neck cardigan in soft stone grey, finished with four dark buttons and ribbed cuffs and hem. Its fine, smooth knit feels soft and comfortable, with a relaxed regular fit that layers easily over a tee. Wear it open or buttoned for cool evenings, office days, and quiet, considered occasions.",
+    "fabric": "Fine, smooth knit with a soft, matte finish and a comfortable medium weight. Ribbed detailing at the V-neck, cuffs, and hem for a clean, structured finish.",
+    "id": 39,
+    "images": [],
+    "name": "Premium Fine-Knit V-Neck Cardigan — Stone Grey",
+    "price": 1390,
+    "size_chart": null,
+    "size_stock": {},
+    "sizes": "38,40,42",
+    "sku": "VLM-KNT-STN-001"
   }
 ]
