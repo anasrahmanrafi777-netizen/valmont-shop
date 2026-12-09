@@ -829,7 +829,10 @@
     "description": "A relaxed half-zip knit sweater in deep red, finished with fine vertical ribbing and a wide zip collar with a silver-tone zip. The soft, substantial knit sits comfortably over a tee, with a clean, easy silhouette and ribbed cuffs and hem. Wear it zipped up for cooler evenings, or open over a white tee for a refined daytime look.",
     "fabric": "Fine ribbed knit with a smooth, soft hand-feel and a clean, structured drape. Mid-weight with comfortable warmth, finished with ribbed cuffs and hem for a neat shape.",
     "id": 41,
-    "images": [],
+    "images": [
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796804720/kvdhkanukbvajwrvodxf.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796804735/fr4cu9oilb1rfovcrhvs.jpg"
+    ],
     "name": "Premium Ribbed Half-Zip Knit Sweater — Deep Red",
     "price": 990,
     "size_chart": {
