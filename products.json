@@ -92,7 +92,7 @@
     "sku": "VLM-KNT-BLK-001"
   },
   {
-    "care": "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry.",
+    "care": "Hand wash cold or dry clean; dry flat and do not tumble dry.",
     "category": "Knitwear",
     "color_label": "Royal Blue",
     "compare_price": 1010,
@@ -433,28 +433,6 @@
     "sku": "VLM-KNT-BUR-002"
   },
   {
-    "care": "Hand wash cold or machine wash on a gentle cycle, dry flat and do not bleach.",
-    "category": "Knitwear",
-    "color_label": "Burgundy",
-    "compare_price": 1199,
-    "description": "A refined cable-knit sweater in deep burgundy, cut in a regular fit with a quarter-zip mock neck for easy layering. The textured cable pattern, ribbed cuffs and hem, and subtle chest embroidery give it a soft, substantial feel with a clean, polished finish. Wear it over a tee or shirt for cool evenings, smart-casual days, and understated winter layering.",
-    "fabric": "Soft, mid-weight cable-knit with a defined textured pattern, smooth ribbed collar, cuffs and hem, and a clean, structured finish.",
-    "id": 25,
-    "images": [
-      "images/25-1.jpg"
-    ],
-    "name": "Premium Cable-Knit Quarter-Zip Sweater — Burgundy",
-    "price": 899,
-    "size_chart": null,
-    "size_stock": {
-      "L": 13,
-      "M": 13,
-      "XL": 13
-    },
-    "sizes": "M, L, XL",
-    "sku": "VLM-KNT-BUR-003"
-  },
-  {
     "care": "Hand wash cold or dry clean; dry flat and avoid tumble drying.",
     "category": "Knitwear",
     "color_label": "Cream",
@@ -475,28 +453,6 @@
     },
     "sizes": "M, L, XL",
     "sku": "VLM-KNT-CRM-001"
-  },
-  {
-    "care": "Gentle cold wash, dry flat, and do not tumble dry.",
-    "category": "Knitwear",
-    "color_label": "Navy",
-    "compare_price": 1199,
-    "description": "A refined cable-knit sweater in deep navy, with a stand collar and a smooth quarter zip finished with a tan leather pull. The textured cable pattern, ribbed cuffs and hem, and small embroidered chest detail give it a warm, structured feel with a clean, regular fit. Layer it over a tee or shirt for cool evenings, smart-casual days, and quiet winter outings.",
-    "fabric": "Mid-weight cable knit with a soft, textured hand feel and a smooth, structured finish. Ribbed trims at the cuffs and hem hold their shape.",
-    "id": 27,
-    "images": [
-      "images/27-1.jpg"
-    ],
-    "name": "Premium Cable-Knit Quarter-Zip Sweater — Navy",
-    "price": 899,
-    "size_chart": null,
-    "size_stock": {
-      "L": 13,
-      "M": 35,
-      "XL": 11
-    },
-    "sizes": "M, L, XL",
-    "sku": "VLM-KNT-NVY-003"
   },
   {
     "care": "Machine wash cold on a gentle cycle, wash with similar colours and dry in the shade.",
