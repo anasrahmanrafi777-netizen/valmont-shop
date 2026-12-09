@@ -92,7 +92,7 @@
     "sku": "VLM-KNT-BLK-001"
   },
   {
-    "care": "Hand wash cold or dry clean; dry flat and do not tumble dry.",
+    "care": "Hand wash cold with mild detergent or dry clean; dry flat and do not tumble dry.",
     "category": "Knitwear",
     "color_label": "Royal Blue",
     "compare_price": 1010,
@@ -205,52 +205,6 @@
     },
     "sizes": "M, L, XL",
     "sku": "VLM-KNT-BEI-001"
-  },
-  {
-    "care": "Hand wash cold or dry clean, dry flat and store folded.",
-    "category": "Knitwear",
-    "color_label": "Black",
-    "compare_price": 1090,
-    "description": "A classic crew-neck sweater in deep black, detailed with raised vertical cable-knit panels down the front. The mid-weight knit feels soft and structured, with a regular fit and ribbed cuffs and hem that sit cleanly. Wear it on its own with tailored trousers or layered under a coat for cooler evenings.",
-    "fabric": "Mid-weight knit with a soft, textured finish. Raised vertical cable-knit panels run down the front, contrasted by a finer textured knit on the sleeves, with ribbed detailing at the crew neck, cuffs and hem.",
-    "id": 15,
-    "images": [
-      "images/15-1.jpg",
-      "images/15-2.jpg"
-    ],
-    "name": "Premium Cable-Knit Crew Sweater — Black",
-    "price": 890,
-    "size_chart": null,
-    "size_stock": {
-      "L": 11,
-      "M": 11,
-      "XL": 11
-    },
-    "sizes": "M, L, XL",
-    "sku": "VLM-KNT-BLK-003"
-  },
-  {
-    "care": "Hand wash cold or dry clean. Dry flat and do not tumble dry.",
-    "category": "Knitwear",
-    "color_label": "Light Grey",
-    "compare_price": 1090,
-    "description": "A refined crew-neck sweater in soft light grey, finished with vertical cable-knit panels at the front and a subtly textured knit across the sleeves. It offers a comfortable, regular fit with ribbed trims at the neck, cuffs and hem for a clean, structured finish. Warm yet easy to layer, it is made for cool evenings, relaxed gatherings and understated everyday dressing.",
-    "fabric": "Soft, mid-weight knit with a smooth body, raised cable-knit detailing at the front and a fine textured pattern on the sleeves. Ribbed trims add structure, with a clean, premium finish throughout.",
-    "id": 16,
-    "images": [
-      "images/16-1.jpg",
-      "images/16-2.jpg"
-    ],
-    "name": "Premium Cable-Knit Crew Sweater — Light Grey",
-    "price": 890,
-    "size_chart": null,
-    "size_stock": {
-      "L": 10,
-      "M": 8,
-      "XL": 10
-    },
-    "sizes": "M, L, XL",
-    "sku": "VLM-KNT-GRY-002"
   },
   {
     "care": "Hand wash cold with mild detergent, dry flat in shade, and do not bleach or tumble dry.",
@@ -433,7 +387,7 @@
     "sku": "VLM-KNT-BUR-002"
   },
   {
-    "care": "Hand wash cold or dry clean; dry flat and avoid tumble drying.",
+    "care": "Hand wash cold or dry clean, dry flat and do not bleach.",
     "category": "Knitwear",
     "color_label": "Cream",
     "compare_price": 1199,
@@ -443,7 +397,7 @@
     "images": [
       "images/26-1.jpg"
     ],
-    "name": "Premium Cable-Knit Quarter-Zip Sweater — Cream",
+    "name": "Premium Cable-Knit Quarter-Zip Sweater —",
     "price": 899,
     "size_chart": null,
     "size_stock": {
