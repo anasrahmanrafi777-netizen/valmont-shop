@@ -263,7 +263,8 @@
     "id": 19,
     "images": [
       "images/19-1.jpg",
-      "images/19-2.jpg"
+      "images/19-2.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817756/qss8exzcyhcpnh6exebm.jpg"
     ],
     "name": "Premium Ribbed Knit Crew Sweater — Light Grey",
     "price": 890,
@@ -286,7 +287,8 @@
     "id": 20,
     "images": [
       "images/20-1.jpg",
-      "images/20-2.jpg"
+      "images/20-2.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817757/rcef3rc1kce6xr7olrrq.jpg"
     ],
     "name": "Premium Ribbed Knit Crew Sweater — Burgundy",
     "price": 890,
@@ -309,7 +311,8 @@
     "id": 21,
     "images": [
       "images/21-1.jpg",
-      "images/21-2.jpg"
+      "images/21-2.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817758/cc2yrvjojnn5zlkjfcl5.jpg"
     ],
     "name": "Premium Ribbed Knit Crew Sweater — Warm Beige",
     "price": 890,
@@ -721,8 +724,8 @@
     "fabric": "Soft, medium-weight cable knit with a raised, textured pattern and a smooth, clean finish. Ribbed crew neckline, cuffs and hem hold their shape for a neat, tailored look.",
     "id": 40,
     "images": [
-      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/bmu9qyzxmfzhllf1jarq.jpg",
-      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/bdqirgp1psrh9ixdvgxh.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817754/auwj4o75ag5ptabcp8ec.jpg",
+      "https://res.cloudinary.com/apvm3n8r/image/upload/v1796817755/gjrhjdvogqzvnv20sixj.jpg",
       "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/qclozp6dovjbrno62xek.jpg",
       "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/ynblm0f8ibm5fa68hmme.jpg",
       "https://res.cloudinary.com/apvm3n8r/image/upload/v1796802211/p4bllytvmdvwoh1zsg5c.jpg",
